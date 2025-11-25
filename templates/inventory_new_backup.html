@@ -1,0 +1,809 @@
+{{define "content"}}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-box"></i> <span data-lang-en="Inventory Management" data-lang-id="Manajemen Inventaris">Inventory Management</span></h2>
+            <button class="btn btn-primary" onclick="showAddModal()">
+                <i class="fas fa-plus"></i> <span data-lang-en="Add Item" data-lang-id="Tambah Item">Add Item</span>
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter">
+                            <option value="" data-lang-en="All Status" data-lang-id="Semua Status">All Status</option>
+                            <option value="PLANNING" data-lang-en="Planning" data-lang-id="Perencanaan">Planning</option>
+                            <option value="ACQUITING" data-lang-en="Acquiring" data-lang-id="Pengadaan">Acquiring</option>
+                            <option value="AKTIF" data-lang-en="Aktif" data-lang-id="Digunakan">Aktif</option>
+                            <option value="MAINTAINING" data-lang-en="Maintaining" data-lang-id="Pemeliharaan">Maintaining</option>
+                            <option value="DISPOSED" data-lang-en="Disposed" data-lang-id="Pemusnahan">Disposed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="" data-lang-en="All Categories" data-lang-id="Semua Kategori">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="branchFilter">
+                            <option value="" data-lang-en="All Branches" data-lang-id="Semua Cabang">All Branches</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="searchInput" data-placeholder-en="Search items..." data-placeholder-id="Cari item..." placeholder="Search items...">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span data-lang-en="Showing" data-lang-id="Menampilkan">Showing</span> 
+                        <span id="showingStart">0</span> - <span id="showingEnd">0</span> 
+                        <span data-lang-en="of" data-lang-id="dari">of</span> 
+                        <span id="totalItems">0</span> 
+                        <span data-lang-en="items" data-lang-id="item">items</span>
+                    </div>
+                    <div>
+                        <select class="form-select form-select-sm" id="itemsPerPage" style="width: auto; display: inline-block;">
+                            <option value="10">10 per page</option>
+                            <option value="25">25 per page</option>
+                            <option value="50">50 per page</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th data-lang-en="Name" data-lang-id="Nama">Name</th>
+                                <th data-lang-en="Category" data-lang-id="Kategori">Category</th>
+                                <th data-lang-en="Status" data-lang-id="Status">Status</th>
+                                <th data-lang-en="Age" data-lang-id="Umur">Age</th>
+                                <th data-lang-en="Assigned To" data-lang-id="Ditugaskan Kepada">Assigned To</th>
+                                <th data-lang-en="Division" data-lang-id="Divisi">Division</th>
+                                <th data-lang-en="Branch" data-lang-id="Cabang">Branch</th>
+                                <th data-lang-en="Cost" data-lang-id="Biaya">Cost</th>
+                                <th data-lang-en="Actions" data-lang-id="Aksi">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <nav aria-label="Inventory pagination">
+                    <ul class="pagination justify-content-center" id="paginationControls">
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade" id="itemModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" data-lang-en="Add Item" data-lang-id="Tambah Item">Add Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    
+                    <!-- Basic Information -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" data-lang-en="Name *" data-lang-id="Nama *">Name *</label>
+                            <input type="text" class="form-control" id="itemName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-lang-en="Category *" data-lang-id="Kategori *">Category *</label>
+                            <select class="form-select" id="itemCategory" required>
+                                <option value="" data-lang-en="Select Category" data-lang-id="Pilih Kategori">Select Category</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="itemDescription" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Identification -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Serial Number</label>
+                            <input type="text" class="form-control" id="itemSerial">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Asset Tag</label>
+                            <input type="text" class="form-control" id="itemAssetTag">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">License Key</label>
+                            <input type="text" class="form-control" id="itemLicenseKey">
+                        </div>
+                    </div>
+
+                    <!-- Manufacturer Details -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Manufacturer</label>
+                            <input type="text" class="form-control" id="itemManufacturer">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Merek</label>
+                            <input type="text" class="form-control" id="itemMerek">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Model/Version</label>
+                            <input type="text" class="form-control" id="itemModelVersion">
+                        </div>
+                    </div>
+
+                    <!-- Technical Specifications -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">RAM Memory</label>
+                            <input type="text" class="form-control" id="itemRamMemory" placeholder="e.g., 16GB">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Storage Capacity</label>
+                            <input type="text" class="form-control" id="itemStorageCapacity" placeholder="e.g., 512GB SSD">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Operating System</label>
+                            <input type="text" class="form-control" id="itemOperatingSystem" placeholder="e.g., Windows 11 Pro">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Processor/CPU</label>
+                            <input type="text" class="form-control" id="itemProcessorCpu" placeholder="e.g., Intel Core i7">
+                        </div>
+                    </div>
+
+                    <!-- Status and Assignment -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Status *</label>
+                            <select class="form-select" id="itemStatus" required>
+                                <option value="PLANNING">Planning</option>
+                                <option value="ACQUITING">Acquiring</option>
+                                <option value="AKTIF">Aktif</option>
+                                <option value="MAINTAINING">Maintaining</option>
+                                <option value="DISPOSED">Disposed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Division</label>
+                            <select class="form-select" id="itemDivision">
+                                <option value="">Select Division</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" id="itemBranch">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Assigned To</label>
+                            <input type="text" class="form-control" id="itemAssignedTo">
+                        </div>
+                    </div>
+
+                    <!-- Financial Information -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Cost (Rp)</label>
+                            <input type="number" class="form-control" id="itemCost" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Purchase Date</label>
+                            <input type="date" class="form-control" id="itemPurchaseDate">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Warranty Expiry</label>
+                            <input type="date" class="form-control" id="itemWarrantyExpiry">
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Room/Sublocation</label>
+                            <input type="text" class="form-control" id="itemRoomOrSublocation" placeholder="e.g., Office 301, Server Rack A">
+                        </div>
+                    </div>
+
+                    <!-- Assignment Dates -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Assigned Date</label>
+                            <input type="date" class="form-control" id="itemAssignedDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Return Date</label>
+                            <input type="date" class="form-control" id="itemReturnDate">
+                        </div>
+                    </div>
+
+                    <!-- Assignment Notes -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Assignment Notes</label>
+                            <textarea class="form-control" id="itemAssignmentNotes" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Custom Specifications (JSON) -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Custom Specifications (JSON)</label>
+                            <textarea class="form-control" id="itemCustomSpecs" rows="3" placeholder='e.g., {"graphics": "NVIDIA RTX 3060", "ports": "4x USB 3.0"}'></textarea>
+                            <small class="form-text text-muted">Optional: Additional specifications in JSON format</small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-lang-en="Cancel" data-lang-id="Batal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveItem()" data-lang-en="Save" data-lang-id="Simpan">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Item Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-lang-en="Item Details" data-lang-id="Detail Item">Item Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" id="detailTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#detailInfo" data-lang-en="Information" data-lang-id="Informasi">Information</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#detailHistory" data-lang-en="History" data-lang-id="Riwayat">History</a>
+                    </li>
+                </ul>
+                <div class="tab-content mt-3">
+                    <div class="tab-pane fade show active" id="detailInfo">
+                        <div id="itemDetails"></div>
+                    </div>
+                    <div class="tab-pane fade" id="detailHistory">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th data-lang-en="Date" data-lang-id="Tanggal">Date</th>
+                                        <th data-lang-en="Event" data-lang-id="Kejadian">Event</th>
+                                        <th data-lang-en="Details" data-lang-id="Detail">Details</th>
+                                        <th data-lang-en="User" data-lang-id="Pengguna">User</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let inventory = [];
+let categories = [];
+let branches = [];
+let divisions = [];
+let currentPage = 1;
+let itemsPerPage = 10;
+let totalPages = 1;
+let totalItems = 0;
+
+// Load data on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadCategories();
+    loadBranches();
+    loadDivisions();
+    loadInventory();
+    
+    // Setup filters
+    document.getElementById('statusFilter').addEventListener('change', filterInventory);
+    document.getElementById('categoryFilter').addEventListener('change', filterInventory);
+    document.getElementById('branchFilter').addEventListener('change', filterInventory);
+    
+    // Debounced search
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(filterInventory, 300);
+    });
+    document.getElementById('itemsPerPage').addEventListener('change', function() {
+        itemsPerPage = parseInt(this.value);
+        currentPage = 1;
+        loadInventory();
+    });
+});
+
+function loadCategories() {
+    fetch('/api/categories')
+        .then(response => response.json())
+        .then(data => {
+            categories = data || [];
+            const selects = ['itemCategory', 'categoryFilter'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (selectId === 'categoryFilter') {
+                    select.innerHTML = '<option value="" data-lang-en="All Categories" data-lang-id="Semua Kategori">All Categories</option>';
+                } else {
+                    select.innerHTML = '<option value="" data-lang-en="Select Category" data-lang-id="Pilih Kategori">Select Category</option>';
+                }
+                categories.forEach(cat => {
+                    select.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+                });
+            });
+            // Apply language after loading
+            if (typeof applyLanguage === 'function') {
+                applyLanguage();
+            }
+        });
+}
+
+function loadBranches() {
+    fetch('/api/branches')
+        .then(response => response.json())
+        .then(data => {
+            branches = data || [];
+            const selects = ['itemBranch', 'branchFilter'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (selectId === 'branchFilter') {
+                    select.innerHTML = '<option value="" data-lang-en="All Branches" data-lang-id="Semua Cabang">All Branches</option>';
+                } else {
+                    select.innerHTML = '<option value="" data-lang-en="Select Branch" data-lang-id="Pilih Cabang">Select Branch</option>';
+                }
+                branches.forEach(branch => {
+                    select.innerHTML += `<option value="${branch.id}">${branch.name}</option>`;
+                });
+            });
+            // Apply language after loading
+            if (typeof applyLanguage === 'function') {
+                applyLanguage();
+            }
+        });
+}
+
+function loadDivisions() {
+    fetch('/api/divisions')
+        .then(response => response.json())
+        .then(data => {
+            divisions = data || [];
+            const select = document.getElementById('itemDivision');
+            select.innerHTML = '<option value="" data-lang-en="Select Division" data-lang-id="Pilih Divisi">Select Division</option>';
+            divisions.forEach(div => {
+                select.innerHTML += `<option value="${div.id}">${div.name}</option>`;
+            });
+            // Apply language after loading
+            if (typeof applyLanguage === 'function') {
+                applyLanguage();
+            }
+        });
+}
+
+function loadInventory() {
+    // Get filter values
+    const status = document.getElementById('statusFilter').value;
+    const category = document.getElementById('categoryFilter').value;
+    const branch = document.getElementById('branchFilter').value;
+    const search = document.getElementById('searchInput').value;
+    
+    // Build query parameters
+    const params = new URLSearchParams({
+        page: currentPage,
+        limit: itemsPerPage
+    });
+    
+    if (status) params.append('status', status);
+    if (category) params.append('category', category);
+    if (branch) params.append('branch', branch);
+    if (search) params.append('search', search);
+    
+    fetch(`/api/inventory?${params.toString()}`)
+        .then(response => response.json())
+        .then(data => {
+            inventory = data.items || [];
+            totalItems = data.total || 0;
+            totalPages = data.total_pages || 1;
+            currentPage = data.page || 1;
+            
+            displayInventory(inventory);
+            updatePaginationInfo();
+            renderPagination();
+        });
+}
+
+function displayInventory(items) {
+    const tbody = document.getElementById('inventoryTableBody');
+    tbody.innerHTML = '';
+    
+    if (items.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center text-muted">
+                    <span data-lang-en="No items found" data-lang-id="Tidak ada item ditemukan">No items found</span>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    items.forEach(item => {
+        // Calculate age from age_days provided by API
+        let ageText = '-';
+        if (item.age_days && item.age_days > 0) {
+            const totalDays = item.age_days;
+            const years = Math.floor(totalDays / 365);
+            const months = Math.floor((totalDays % 365) / 30);
+            const days = totalDays % 30;
+            
+            if (years > 0) {
+                ageText = `${years}y ${months}m`;
+            } else if (months > 0) {
+                ageText = `${months}m ${days}d`;
+            } else {
+                ageText = `${totalDays}d`;
+            }
+        }
+        
+        const row = `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.category_name}</td>
+                <td><span class="badge bg-${getStatusColor(item.status)}">${item.status}</span></td>
+                <td><span class="badge bg-secondary">${ageText}</span></td>
+                <td>${item.assigned_to || '-'}</td>
+                <td>${item.division_name || '-'}</td>
+                <td>${item.branch_name || '-'}</td>
+                <td>Rp ${new Intl.NumberFormat('id-ID').format(item.cost || 0)}</td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="showDetails(${item.id})" title="View Details">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning" onclick="editItem(${item.id})" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+    
+    // Apply language after adding content
+    if (typeof applyLanguage === 'function') {
+        applyLanguage();
+    }
+}
+
+
+
+function getStatusColor(status) {
+    const colors = {
+        'PLANNING': 'secondary',
+        'ACQUITING': 'warning',
+        'AKTIF': 'success',
+        'MAINTAINING': 'info',
+        'DISPOSED': 'danger'
+    };
+    return colors[status] || 'secondary';
+}
+
+function filterInventory() {
+    // Reset to first page when filtering
+    currentPage = 1;
+    loadInventory();
+}
+
+function updatePaginationInfo() {
+    const start = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
+    const end = Math.min(currentPage * itemsPerPage, totalItems);
+    
+    document.getElementById('showingStart').textContent = start;
+    document.getElementById('showingEnd').textContent = end;
+    document.getElementById('totalItems').textContent = totalItems;
+}
+
+function renderPagination() {
+    const pagination = document.getElementById('paginationControls');
+    pagination.innerHTML = '';
+    
+    if (totalPages <= 1) return;
+    
+    // Previous button
+    const prevLi = document.createElement('li');
+    prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+    prevLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage - 1})">&laquo;</a>`;
+    pagination.appendChild(prevLi);
+    
+    // Page numbers
+    const startPage = Math.max(1, currentPage - 2);
+    const endPage = Math.min(totalPages, currentPage + 2);
+    
+    if (startPage > 1) {
+        const firstLi = document.createElement('li');
+        firstLi.className = 'page-item';
+        firstLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(1)">1</a>`;
+        pagination.appendChild(firstLi);
+        
+        if (startPage > 2) {
+            const dotsLi = document.createElement('li');
+            dotsLi.className = 'page-item disabled';
+            dotsLi.innerHTML = '<span class="page-link">...</span>';
+            pagination.appendChild(dotsLi);
+        }
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#" onclick="changePage(${i})">${i}</a>`;
+        pagination.appendChild(li);
+    }
+    
+    if (endPage < totalPages) {
+        if (endPage < totalPages - 1) {
+            const dotsLi = document.createElement('li');
+            dotsLi.className = 'page-item disabled';
+            dotsLi.innerHTML = '<span class="page-link">...</span>';
+            pagination.appendChild(dotsLi);
+        }
+        
+        const lastLi = document.createElement('li');
+        lastLi.className = 'page-item';
+        lastLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${totalPages})">${totalPages}</a>`;
+        pagination.appendChild(lastLi);
+    }
+    
+    // Next button
+    const nextLi = document.createElement('li');
+    nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+    nextLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage + 1})">&raquo;</a>`;
+    pagination.appendChild(nextLi);
+}
+
+function changePage(page) {
+    if (page < 1 || page > totalPages || page === currentPage) return;
+    currentPage = page;
+    loadInventory();
+}
+
+function showAddModal() {
+    const modalTitle = document.getElementById('modalTitle');
+    modalTitle.setAttribute('data-lang-en', 'Add Item');
+    modalTitle.setAttribute('data-lang-id', 'Tambah Item');
+    modalTitle.textContent = (typeof currentLang !== 'undefined' && currentLang === 'id') ? 'Tambah Item' : 'Add Item';
+    document.getElementById('itemForm').reset();
+    document.getElementById('itemId').value = '';
+    new bootstrap.Modal(document.getElementById('itemModal')).show();
+}
+
+function editItem(id) {
+    const item = inventory.find(i => i.id === id);
+    if (!item) return;
+    
+    const modalTitle = document.getElementById('modalTitle');
+    modalTitle.setAttribute('data-lang-en', 'Edit Item');
+    modalTitle.setAttribute('data-lang-id', 'Edit Item');
+    modalTitle.textContent = currentLang === 'id' ? 'Edit Item' : 'Edit Item';
+    document.getElementById('itemId').value = item.id;
+    document.getElementById('itemName').value = item.name;
+    document.getElementById('itemCategory').value = item.category_id;
+    document.getElementById('itemDescription').value = item.description;
+    document.getElementById('itemSerial').value = item.serial_number;
+    document.getElementById('itemLicenseKey').value = item.license_key;
+    document.getElementById('itemAssetTag').value = item.asset_tag;
+    document.getElementById('itemManufacturer').value = item.manufacturer;
+    document.getElementById('itemMerek').value = item.merek;
+    document.getElementById('itemModelVersion').value = item.model_version;
+    document.getElementById('itemRamMemory').value = item.ram_memory;
+    document.getElementById('itemStorageCapacity').value = item.storage_capacity;
+    document.getElementById('itemOperatingSystem').value = item.operating_system;
+    document.getElementById('itemProcessorCpu').value = item.processor_cpu;
+    document.getElementById('itemCost').value = item.cost;
+    document.getElementById('itemPurchaseDate').value = item.purchase_date;
+    document.getElementById('itemWarrantyExpiry').value = item.warranty_expiry;
+    document.getElementById('itemRoomOrSublocation').value = item.room_or_sublocation;
+    document.getElementById('itemStatus').value = item.status;
+    document.getElementById('itemDivision').value = item.division_id || '';
+    document.getElementById('itemBranch').value = item.branch_id || '';
+    document.getElementById('itemAssignedTo').value = item.assigned_to;
+    document.getElementById('itemAssignedDate').value = item.assigned_date;
+    document.getElementById('itemReturnDate').value = item.return_date;
+    document.getElementById('itemAssignmentNotes').value = item.assignment_notes;
+    document.getElementById('itemCustomSpecs').value = item.custom_specs_json;
+    
+    new bootstrap.Modal(document.getElementById('itemModal')).show();
+}
+
+function saveItem() {
+    const id = document.getElementById('itemId').value;
+    const data = {
+        category_id: parseInt(document.getElementById('itemCategory').value),
+        name: document.getElementById('itemName').value,
+        description: document.getElementById('itemDescription').value,
+        serial_number: document.getElementById('itemSerial').value,
+        license_key: document.getElementById('itemLicenseKey').value,
+        asset_tag: document.getElementById('itemAssetTag').value,
+        manufacturer: document.getElementById('itemManufacturer').value,
+        merek: document.getElementById('itemMerek').value,
+        model_version: document.getElementById('itemModelVersion').value,
+        ram_memory: document.getElementById('itemRamMemory').value,
+        storage_capacity: document.getElementById('itemStorageCapacity').value,
+        operating_system: document.getElementById('itemOperatingSystem').value,
+        processor_cpu: document.getElementById('itemProcessorCpu').value,
+        cost: parseFloat(document.getElementById('itemCost').value) || 0,
+        purchase_date: document.getElementById('itemPurchaseDate').value,
+        warranty_expiry: document.getElementById('itemWarrantyExpiry').value,
+        room_or_sublocation: document.getElementById('itemRoomOrSublocation').value,
+        status: document.getElementById('itemStatus').value,
+        division_id: document.getElementById('itemDivision').value ? parseInt(document.getElementById('itemDivision').value) : null,
+        branch_id: document.getElementById('itemBranch').value ? parseInt(document.getElementById('itemBranch').value) : null,
+        assigned_to: document.getElementById('itemAssignedTo').value,
+        assigned_date: document.getElementById('itemAssignedDate').value,
+        return_date: document.getElementById('itemReturnDate').value,
+        assignment_notes: document.getElementById('itemAssignmentNotes').value,
+        custom_specs_json: document.getElementById('itemCustomSpecs').value
+    };
+    
+    const url = id ? `/api/inventory/${id}` : '/api/inventory';
+    const method = id ? 'PUT' : 'POST';
+    
+    fetch(url, {
+        method: method,
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(() => {
+        bootstrap.Modal.getInstance(document.getElementById('itemModal')).hide();
+        loadInventory();
+    });
+}
+
+function showDetails(id) {
+    const item = inventory.find(i => i.id === id);
+    if (!item) return;
+    
+    // Show comprehensive item specifications
+    const customSpecs = item.custom_specs_json ? JSON.parse(item.custom_specs_json) : {};
+    
+    document.getElementById('itemDetails').innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <h6><i class="fas fa-info-circle"></i> Basic Information</h6>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Name:</strong></td><td>${item.name}</td></tr>
+                    <tr><td><strong>Category:</strong></td><td>${item.category_name} (${item.category_type})</td></tr>
+                    <tr><td><strong>Status:</strong></td><td><span class="badge bg-${getStatusColor(item.status)}">${item.status}</span></td></tr>
+                    <tr><td><strong>Description:</strong></td><td>${item.description || '-'}</td></tr>
+                    <tr><td><strong>Serial Number:</strong></td><td><code>${item.serial_number || '-'}</code></td></tr>
+                    <tr><td><strong>Asset Tag:</strong></td><td><code>${item.asset_tag || '-'}</code></td></tr>
+                    <tr><td><strong>License Key:</strong></td><td><code>${item.license_key || '-'}</code></td></tr>
+                </table>
+                
+                <h6><i class="fas fa-building"></i> Manufacturer Details</h6>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Manufacturer:</strong></td><td>${item.manufacturer || '-'}</td></tr>
+                    <tr><td><strong>Merek:</strong></td><td>${item.merek || '-'}</td></tr>
+                    <tr><td><strong>Model/Version:</strong></td><td>${item.model_version || '-'}</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <h6><i class="fas fa-microchip"></i> Technical Specifications</h6>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>RAM Memory:</strong></td><td>${item.ram_memory || '-'}</td></tr>
+                    <tr><td><strong>Storage:</strong></td><td>${item.storage_capacity || '-'}</td></tr>
+                    <tr><td><strong>Processor/CPU:</strong></td><td>${item.processor_cpu || '-'}</td></tr>
+                    <tr><td><strong>Operating System:</strong></td><td>${item.operating_system || '-'}</td></tr>
+                </table>
+                
+                ${Object.keys(customSpecs).length > 0 ? `
+                <h6><i class="fas fa-cogs"></i> Additional Specifications</h6>
+                <table class="table table-sm table-borderless">
+                    ${Object.entries(customSpecs).map(([key, value]) => 
+                        `<tr><td><strong>${key.charAt(0).toUpperCase() + key.slice(1)}:</strong></td><td>${value}</td></tr>`
+                    ).join('')}
+                </table>` : ''}
+                
+                <h6><i class="fas fa-dollar-sign"></i> Financial & Dates</h6>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Cost:</strong></td><td><span class="text-success fw-bold">Rp ${new Intl.NumberFormat('id-ID').format(item.cost || 0)}</span></td></tr>
+                    <tr><td><strong>Purchase Date:</strong></td><td>${item.purchase_date || '-'}</td></tr>
+                    <tr><td><strong>Age:</strong></td><td><span class="badge bg-info">${(() => {
+                        if (item.age_days && item.age_days > 0) {
+                            const totalDays = item.age_days;
+                            const years = Math.floor(totalDays / 365);
+                            const months = Math.floor((totalDays % 365) / 30);
+                            const days = totalDays % 30;
+                            if (years > 0) return `${years} years ${months} months`;
+                            if (months > 0) return `${months} months ${days} days`;
+                            return `${totalDays} days`;
+                        }
+                        return 'Unknown';
+                    })()}</span></td></tr>
+                    <tr><td><strong>Warranty Expiry:</strong></td><td>${item.warranty_expiry || '-'}</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <h6><i class="fas fa-map-marker-alt"></i> Location & Assignment</h6>
+                <table class="table table-sm table-borderless">
+                    <tr><td><strong>Room/Location:</strong></td><td>${item.room_or_sublocation || '-'}</td></tr>
+                    <tr><td><strong>Branch:</strong></td><td>${item.branch_name || '-'}</td></tr>
+                    <tr><td><strong>Division:</strong></td><td>${item.division_name || '-'}</td></tr>
+                    <tr><td><strong>Assigned To:</strong></td><td>${item.assigned_to || 'Unassigned'}</td></tr>
+                    <tr><td><strong>Assigned Date:</strong></td><td>${item.assigned_date || '-'}</td></tr>
+                    <tr><td><strong>Return Date:</strong></td><td>${item.return_date || '-'}</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                ${item.assignment_notes ? `
+                <h6><i class="fas fa-sticky-note"></i> Assignment Notes</h6>
+                <div class="alert alert-info">
+                    ${item.assignment_notes}
+                </div>` : ''}
+            </div>
+        </div>
+    `;
+    
+    // Load history
+    fetch(`/api/inventory/${id}/logs`)
+        .then(response => response.json())
+        .then(logs => {
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = '';
+            logs.forEach(log => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${new Date(log.effective_date).toLocaleDateString()}</td>
+                        <td>${log.event_type}</td>
+                        <td>${log.detail_notes}</td>
+                        <td>${log.related_user || '-'}</td>
+                    </tr>
+                `;
+            });
+        });
+    
+    new bootstrap.Modal(document.getElementById('detailModal')).show();
+}
+
+function deleteItem(id) {
+    const confirmMsg = currentLang === 'id' ? 'Apakah Anda yakin ingin menghapus item ini?' : 'Are you sure you want to delete this item?';
+    if (confirm(confirmMsg)) {
+        fetch(`/api/inventory/${id}`, {method: 'DELETE'})
+            .then(() => loadInventory());
+    }
+}
+</script>
+{{end}}

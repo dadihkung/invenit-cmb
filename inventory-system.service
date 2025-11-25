@@ -1,0 +1,26 @@
+[Unit]
+Description=InvenIT Inventory Management System
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/invenIT.simcmbonline.com
+ExecStart=/var/www/invenIT.simcmbonline.com/inventory-system
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=invenIT
+
+# Security settings
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+# Environment variables if needed
+Environment=PATH=/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

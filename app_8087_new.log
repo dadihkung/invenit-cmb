@@ -1,0 +1,19 @@
+2025/11/20 10:29:51 [DEBUG] Database: Initializing database connection
+2025/11/20 10:29:51 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/20 10:29:51 [DEBUG] Database: Testing connection with ping
+2025/11/20 10:29:51 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/20 10:29:51 [INFO] Main: Starting InvenIT Inventory System
+2025/11/20 10:29:51 [DEBUG] Database: Checking database connection
+2025/11/20 10:29:51 [DEBUG] Database: Connection check successful
+2025/11/20 10:29:51 [INFO] Main: Database connection verified
+2025/11/20 10:29:51 [DEBUG] Routes: Setting up application routes
+2025/11/20 10:29:51 [INFO] Routes: Successfully configured all routes
+2025/11/20 10:29:51 [INFO] Main: InvenIT Server starting on :8087
+2025/11/20 10:29:51 [INFO] Main: Access at: http://localhost:8087
+2025/11/20 10:29:51 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/20 10:30:01 [DEBUG] HTTP: GET /api/export/inventory/pdf from 127.0.0.1:48316
+2025/11/20 10:30:23 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:42034
+2025/11/20 10:32:20 [DEBUG] HTTP: GET /static/js/inventory.js from 127.0.0.1:46816
+2025/11/20 10:33:01 [DEBUG] HTTP: GET /inventory from 127.0.0.1:40898
+2025/11/20 10:36:12 [INFO] Main: Shutting down server...
+2025/11/20 10:36:12 [INFO] Main: Server gracefully stopped

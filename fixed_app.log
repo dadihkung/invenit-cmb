@@ -1,0 +1,45 @@
+2025/10/13 23:16:49 [DEBUG] Database: Initializing database connection
+2025/10/13 23:16:49 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/13 23:16:49 [DEBUG] Database: Testing connection with ping
+2025/10/13 23:16:49 [INFO] Database: Successfully connected to database
+2025/10/13 23:16:49 [INFO] Main: Starting InvenIT Inventory System
+2025/10/13 23:16:49 [DEBUG] Database: Checking database connection
+2025/10/13 23:16:49 [DEBUG] Database: Connection check successful
+2025/10/13 23:16:49 [INFO] Main: Database connection verified
+2025/10/13 23:16:49 [DEBUG] Routes: Setting up application routes
+2025/10/13 23:16:49 [INFO] Routes: Successfully configured all routes
+2025/10/13 23:16:49 [INFO] Main: InvenIT Server starting on :8082
+2025/10/13 23:16:49 [INFO] Main: Access at: http://localhost:8082
+2025/10/13 23:16:49 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/13 23:16:52 [DEBUG] HTTP: GET / from 127.0.0.1:48400
+2025/10/13 23:16:53 [DEBUG] HTTP: GET /api/assignments from 127.0.0.1:48410
+2025/10/13 23:16:53 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:48414
+2025/10/13 23:16:53 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:48430
+2025/10/13 23:16:53 [DEBUG] GetStats: Starting stats retrieval
+2025/10/13 23:16:53 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:17 AvailableItems:2 InUseItems:6 MaintenanceItems:0 TotalBranches:5 TotalCategories:9}
+2025/10/13 23:16:53 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48446
+2025/10/13 23:16:56 [DEBUG] HTTP: GET /inventory from 127.0.0.1:41354
+2025/10/13 23:16:57 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:41364
+2025/10/13 23:16:57 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 23:16:57 [DEBUG] GetCategories: Retrieved 9 categories
+2025/10/13 23:16:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:41368
+2025/10/13 23:17:06 [DEBUG] HTTP: DELETE /api/inventory/4 from 127.0.0.1:57266
+2025/10/13 23:17:06 [DEBUG] DeleteInventory: Starting inventory deletion
+2025/10/13 23:17:07 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57268
+2025/10/13 23:18:52 [DEBUG] HTTP: GET /inventory from 127.0.0.1:39980
+2025/10/13 23:18:52 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:39996
+2025/10/13 23:18:53 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:40004
+2025/10/13 23:18:53 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 23:18:53 [DEBUG] GetCategories: Retrieved 9 categories
+2025/10/13 23:19:29 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34592
+2025/10/13 23:19:37 [DEBUG] HTTP: PUT /api/inventory/33 from 127.0.0.1:59418
+2025/10/13 23:19:37 [DEBUG] UpdateInventory: Starting inventory update
+2025/10/13 23:19:37 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:Test Description:d deion SerialNumber:TEST123 LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Test Brand Cost:100 Manufacturer: ModelVersion: AssetTag: Location: Status: RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu:}
+2025/10/13 23:19:37 [DEBUG] Validation: Item validation passed
+2025/10/13 23:19:37 [DEBUG] UpdateInventory: Attempting to update item ID: 33
+2025/10/13 23:19:37 [ERROR] Database operation 'update inventory item' failed: Error 1265 (01000): Data truncated for column 'status' at row 1
+2025/10/13 23:19:37 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1265 (01000): Data truncated for column 'status' at row 1
+2025/10/13 23:20:13 [DEBUG] HTTP: GET /api/debug/tables from 127.0.0.1:55064
+2025/10/13 23:20:28 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54786
+2025/10/13 23:21:35 [INFO] Main: Shutting down server...
+2025/10/13 23:21:35 [INFO] Main: Server gracefully stopped

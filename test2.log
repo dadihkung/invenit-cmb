@@ -1,0 +1,22 @@
+2025/10/12 16:17:37 [DEBUG] Database: Initializing database connection
+2025/10/12 16:17:37 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/12 16:17:37 [DEBUG] Database: Testing connection with ping
+2025/10/12 16:17:37 [INFO] Database: Successfully connected to database
+2025/10/12 16:17:37 [INFO] Main: Starting InvenIT Inventory System
+2025/10/12 16:17:37 [DEBUG] Database: Checking database connection
+2025/10/12 16:17:37 [DEBUG] Database: Connection check successful
+2025/10/12 16:17:37 [INFO] Main: Database connection verified
+2025/10/12 16:17:37 [DEBUG] Routes: Setting up application routes
+2025/10/12 16:17:37 [INFO] Routes: Successfully configured all routes
+2025/10/12 16:17:37 [INFO] Main: InvenIT Server starting on :8082
+2025/10/12 16:17:37 [INFO] Main: Access at: http://localhost:8082
+2025/10/12 16:17:37 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/12 16:17:39 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:51922
+2025/10/12 16:17:39 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/12 16:17:39 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:Test Item Description:Test SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:100 Manufacturer: ModelVersion: AssetTag: Location: Status:Available RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu:}
+2025/10/12 16:17:39 [DEBUG] Validation: Item validation passed
+2025/10/12 16:17:39 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:Test Item Description:Test SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:100 Manufacturer: ModelVersion: AssetTag: Location: Status:Available RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu:}
+2025/10/12 16:17:39 [ERROR] Database operation 'create inventory item' failed: Error 1062 (23000): Duplicate entry '' for key 'asset_tag'
+2025/10/12 16:17:39 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1062 (23000): Duplicate entry '' for key 'asset_tag'
+2025/10/12 16:17:39 [INFO] Main: Shutting down server...
+2025/10/12 16:17:39 [INFO] Main: Server gracefully stopped

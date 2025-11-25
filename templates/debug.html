@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvenIT Debug Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .debug-section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-title {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .test-button.success {
+            background: #28a745;
+        }
+        .test-button.error {
+            background: #dc3545;
+        }
+        .log-area {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .form-test {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .form-test input, .form-test select, .form-test textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🐛 InvenIT Debug Interface</h1>
+        
+        <div class="debug-section">
+            <h2 class="debug-title">API Endpoint Tests</h2>
+            <button class="test-button" onclick="testHealthEndpoint()">Test Health</button>
+            <button class="test-button" onclick="testStatsEndpoint()">Test Stats</button>
+            <button class="test-button" onclick="testInventoryList()">Test Inventory List</button>
+            <button class="test-button" onclick="testInventoryItem(76)">Test Get Item 76</button>
+            <button class="test-button" onclick="testInventoryItem(100)">Test Get Item 100</button>
+            <button class="test-button" onclick="testInventoryItem(149)">Test Get Item 149</button>
+        </div>
+
+        <div class="debug-section">
+            <h2 class="debug-title">Edit Functionality Tests</h2>
+            <button class="test-button" onclick="testEditItem(76)">Test Edit Item 76</button>
+            <button class="test-button" onclick="testEditItem(100)">Test Edit Item 100</button>
+            <button class="test-button" onclick="testEditItem(149)">Test Edit Item 149</button>
+            <button class="test-button" onclick="testBulkEdit()">Test Multiple Edits</button>
+        </div>
+
+        <div class="debug-section">
+            <h2 class="debug-title">Manual Test Form</h2>
+            <div class="form-test">
+                <label>Item ID:</label>
+                <input type="number" id="test-id" value="76" placeholder="Enter item ID">
+                
+                <label>Name:</label>
+                <input type="text" id="test-name" placeholder="Item name">
+                
+                <label>Description:</label>
+                <textarea id="test-description" placeholder="Item description"></textarea>
+                
+                <label>Status:</label>
+                <select id="test-status">
+                    <option value="PLANNING">PLANNING</option>
+                    <option value="ACQUITING">ACQUITING</option>
+                    <option value="AKTIF">AKTIF</option>
+                    <option value="MAINTAINING">MAINTAINING</option>
+                    <option value="DISPOSED">DISPOSED</option>
+                </select>
+                
+                <button class="test-button" onclick="testManualEdit()">Test Manual Edit</button>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h2 class="debug-title">Debug Log</h2>
+            <button class="test-button" onclick="clearLog()">Clear Log</button>
+            <div id="debug-log" class="log-area"></div>
+        </div>
+    </div>
+
+    <script>
+        let debugLog = '';
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            debugLog += logEntry;
+            document.getElementById('debug-log').textContent = debugLog;
+            document.getElementById('debug-log').scrollTop = document.getElementById('debug-log').scrollHeight;
+        }
+
+        function clearLog() {
+            debugLog = '';
+            document.getElementById('debug-log').textContent = '';
+        }
+
+        async function testHealthEndpoint() {
+            log('Testing health endpoint...');
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                log(`Health check: ${JSON.stringify(data)}`, 'success');
+            } catch (error) {
+                log(`Health check failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testStatsEndpoint() {
+            log('Testing stats endpoint...');
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                log(`Stats: ${JSON.stringify(data)}`, 'success');
+            } catch (error) {
+                log(`Stats failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testInventoryList() {
+            log('Testing inventory list...');
+            try {
+                const response = await fetch('/api/inventory?limit=5');
+                const data = await response.json();
+                log(`Inventory list: ${data.total} items, ${data.items.length} returned`, 'success');
+            } catch (error) {
+                log(`Inventory list failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testInventoryItem(id) {
+            log(`Testing get item ${id}...`);
+            try {
+                const response = await fetch(`/api/inventory/${id}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`Item ${id}: ${data.name} (${data.status})`, 'success');
+                } else {
+                    log(`Item ${id}: ${response.status} ${response.statusText}`, 'error');
+                }
+            } catch (error) {
+                log(`Get item ${id} failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testEditItem(id) {
+            log(`Testing edit item ${id}...`);
+            try {
+                // First get the item
+                const getResponse = await fetch(`/api/inventory/${id}`);
+                if (!getResponse.ok) {
+                    log(`Cannot get item ${id}: ${getResponse.status}`, 'error');
+                    return;
+                }
+                
+                const item = await getResponse.json();
+                log(`Got item ${id}: ${item.name}`);
+                
+                // Update the item
+                const updateData = {
+                    ...item,
+                    name: `DEBUG TEST ${id} - ${new Date().toLocaleTimeString()}`,
+                    description: 'Debug test update'
+                };
+                
+                const putResponse = await fetch(`/api/inventory/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(updateData)
+                });
+                
+                const result = await putResponse.json();
+                
+                if (putResponse.ok) {
+                    log(`Edit item ${id}: SUCCESS - ${result.message}`, 'success');
+                } else {
+                    log(`Edit item ${id}: FAILED - ${result.error || JSON.stringify(result)}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`Edit item ${id} failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testBulkEdit() {
+            log('Testing bulk edit...');
+            const ids = [76, 100, 149];
+            
+            for (const id of ids) {
+                await testEditItem(id);
+                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second between tests
+            }
+            
+            log('Bulk edit test completed', 'success');
+        }
+
+        async function testManualEdit() {
+            const id = document.getElementById('test-id').value;
+            const name = document.getElementById('test-name').value;
+            const description = document.getElementById('test-description').value;
+            const status = document.getElementById('test-status').value;
+            
+            if (!id || !name) {
+                log('Please fill in ID and Name fields', 'error');
+                return;
+            }
+            
+            log(`Testing manual edit for item ${id}...`);
+            
+            try {
+                // Get current item data
+                const getResponse = await fetch(`/api/inventory/${id}`);
+                if (!getResponse.ok) {
+                    log(`Cannot get item ${id}: ${getResponse.status}`, 'error');
+                    return;
+                }
+                
+                const item = await getResponse.json();
+                
+                // Update with manual data
+                const updateData = {
+                    ...item,
+                    name: name,
+                    description: description,
+                    status: status
+                };
+                
+                const putResponse = await fetch(`/api/inventory/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(updateData)
+                });
+                
+                const result = await putResponse.json();
+                
+                if (putResponse.ok) {
+                    log(`Manual edit item ${id}: SUCCESS - ${result.message}`, 'success');
+                } else {
+                    log(`Manual edit item ${id}: FAILED - ${JSON.stringify(result)}`, 'error');
+                }
+                
+            } catch (error) {
+                log(`Manual edit failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize
+        log('Debug interface loaded', 'success');
+        log('Click buttons above to test functionality', 'info');
+    </script>
+</body>
+</html>

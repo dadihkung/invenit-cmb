@@ -1,0 +1,21 @@
+2025/11/06 10:05:30 [DEBUG] Database: Initializing database connection
+2025/11/06 10:05:30 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/06 10:05:30 [DEBUG] Database: Testing connection with ping
+2025/11/06 10:05:30 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/06 10:05:30 [INFO] Main: Starting InvenIT Inventory System - FIXED VERSION
+2025/11/06 10:05:30 [DEBUG] Database: Checking database connection
+2025/11/06 10:05:30 [DEBUG] Database: Connection check successful
+2025/11/06 10:05:30 [INFO] Main: Database connection verified
+2025/11/06 10:05:30 [DEBUG] Routes: Setting up application routes
+2025/11/06 10:05:30 [INFO] Routes: Successfully configured all routes
+2025/11/06 10:05:30 [INFO] Main: InvenIT Server starting on :8086
+2025/11/06 10:05:30 [INFO] Main: Access at: http://localhost:8086
+2025/11/06 10:05:57 [DEBUG] HTTP: POST /api/divisions from 127.0.0.1:44840
+2025/11/06 10:05:57 [DEBUG] CreateDivision: Starting division creation
+2025/11/06 10:05:57 [DEBUG] CreateDivision: Successfully created division with ID: 12
+2025/11/06 10:06:03 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:44844
+2025/11/06 10:06:03 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/06 10:06:03 [DEBUG] GetDivisions: Retrieved 12 divisions
+2025/11/06 10:06:09 [DEBUG] HTTP: DELETE /api/divisions/12 from 127.0.0.1:48446
+2025/11/06 10:08:05 [INFO] Main: Shutting down server...
+2025/11/06 10:08:05 [INFO] Main: Server gracefully stopped

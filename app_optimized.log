@@ -1,0 +1,69 @@
+2025/11/05 13:18:09 [DEBUG] Database: Initializing database connection
+2025/11/05 13:18:09 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/05 13:18:09 [DEBUG] Database: Testing connection with ping
+2025/11/05 13:18:09 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/05 13:18:09 [INFO] Main: Starting Optimized InvenIT Inventory System
+2025/11/05 13:18:09 [INFO] Main: Go version: go1.24.7, CPUs: 16
+2025/11/05 13:18:09 [DEBUG] Database: Checking database connection
+2025/11/05 13:18:09 [DEBUG] Database: Connection check successful
+2025/11/05 13:18:09 [INFO] Main: Database connection verified and optimized
+2025/11/05 13:18:09 [DEBUG] Routes: Setting up application routes
+2025/11/05 13:18:09 [INFO] Routes: Successfully configured all routes
+2025/11/05 13:18:09 [INFO] Main: Optimized InvenIT Server starting on :8082
+2025/11/05 13:18:09 [INFO] Main: Access at: http://localhost:8082
+2025/11/05 13:18:09 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/05 13:18:09 [INFO] Main: Performance optimizations enabled
+2025/11/05 13:18:14 [DEBUG] HTTP: GET /api/health from 127.0.0.1:33826
+2025/11/05 13:18:14 [DEBUG] HealthCheck: Performing health check
+2025/11/05 13:18:14 [DEBUG] Database: Checking database connection
+2025/11/05 13:18:14 [DEBUG] Database: Connection check successful
+2025/11/05 13:18:14 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:33830
+2025/11/05 13:18:14 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:18:14 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:18:14 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:33842
+2025/11/05 13:18:14 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:33848
+2025/11/05 13:18:14 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:18:14 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:18:14 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:33854
+2025/11/05 13:18:31 [DEBUG] HTTP: GET /api/health from 127.0.0.1:52384
+2025/11/05 13:18:31 [DEBUG] HealthCheck: Performing health check
+2025/11/05 13:18:31 [DEBUG] Database: Checking database connection
+2025/11/05 13:18:31 [DEBUG] Database: Connection check successful
+2025/11/05 13:18:31 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:52400
+2025/11/05 13:18:31 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:18:31 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:19:01 [DEBUG] HTTP: GET /api/health from 127.0.0.1:56004
+2025/11/05 13:19:01 [DEBUG] HealthCheck: Performing health check
+2025/11/05 13:19:01 [DEBUG] Database: Checking database connection
+2025/11/05 13:19:01 [DEBUG] Database: Connection check successful
+2025/11/05 13:19:01 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:56020
+2025/11/05 13:19:01 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:19:01 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:19:01 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56032
+2025/11/05 13:19:01 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:56044
+2025/11/05 13:19:01 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:19:01 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:21:26 [DEBUG] HTTP: GET / from 127.0.0.1:57700
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /static/js/theme-lang.js from 127.0.0.1:57706
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /static/css/style.css from 127.0.0.1:57722
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /static/images/asset-lifecycle-management-infog.png from 127.0.0.1:57732
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /static/js/table-filter.js from 127.0.0.1:57746
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:57756
+2025/11/05 13:21:27 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:21:27 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57766
+2025/11/05 13:21:27 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:57778
+2025/11/05 13:21:28 [DEBUG] HTTP: GET /static/icon/cmb_favicon.png from 127.0.0.1:57792
+2025/11/05 13:21:28 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57796
+2025/11/05 13:21:32 [DEBUG] HTTP: GET /inventory from 127.0.0.1:57802
+2025/11/05 13:21:32 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:57806
+2025/11/05 13:21:32 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:21:32 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:57812
+2025/11/05 13:21:32 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:21:32 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:57822
+2025/11/05 13:21:33 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57824
+2025/11/05 13:21:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:40434
+2025/11/05 13:21:46 [DEBUG] HTTP: PUT /api/inventory/173 from 127.0.0.1:37592
+2025/11/05 13:22:45 [DEBUG] HTTP: GET /api/inventory/1 from 127.0.0.1:39046
+2025/11/05 13:23:31 [INFO] Main: Shutting down server...
+2025/11/05 13:23:31 [INFO] Main: Server gracefully stopped

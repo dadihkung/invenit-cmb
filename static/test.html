@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Functions</title>
+</head>
+<body>
+    <button onclick="testExport()">Test Export</button>
+    <button onclick="testSort()">Test Sort</button>
+    
+    <script>
+        function testExport() {
+            console.log('Test export clicked');
+            window.open('/api/export/inventory/pdf', '_blank');
+        }
+        
+        function testSort() {
+            console.log('Test sort clicked');
+            alert('Sort function works!');
+        }
+    </script>
+</body>
+</html>

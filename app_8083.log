@@ -1,0 +1,10 @@
+2025/11/19 09:55:12 [DEBUG] Database: Initializing database connection
+2025/11/19 09:55:12 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/19 09:55:12 [DEBUG] Database: Testing connection with ping
+2025/11/19 09:55:12 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/19 09:55:12 [INFO] Main: Starting InvenIT - DIVISIONS FIXED
+2025/11/19 09:55:12 [DEBUG] Database: Checking database connection
+2025/11/19 09:55:12 [DEBUG] Database: Connection check successful
+2025/11/19 09:55:12 [DEBUG] Routes: Setting up application routes
+2025/11/19 09:55:12 [INFO] Routes: Successfully configured all routes
+2025/11/19 09:55:12 [INFO] Main: Server starting on :8083 - DIVISIONS FIXED

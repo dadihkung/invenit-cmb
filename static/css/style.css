@@ -1,0 +1,934 @@
+/* Custom Styles for InvenIT System */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+}
+
+.stats-card.success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stats-card.warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stats-card.info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stats-card.danger {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.stats-card.dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.stats-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    border-top: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+footer {
+    margin-top: auto;
+}
+
+#debug-log {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-available {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-in-use {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-maintenance {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-disposed {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+@media (max-width: 768px) {
+    .stats-number {
+        font-size: 2rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation for loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Chart container styling */
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* Custom scrollbar for debug log */
+#debug-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+#debug-log::-webkit-scrollbar-track {
+    background: #2c3e50;
+}
+
+#debug-log::-webkit-scrollbar-thumb {
+    background: #34495e;
+    border-radius: 4px;
+}
+
+#debug-log::-webkit-scrollbar-thumb:hover {
+    background: #4a6741;
+}
+
+/* Simple Chart Styles */
+.simple-chart {
+    padding: 20px;
+}
+
+.chart-item {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-bar {
+    height: 25px;
+    border-radius: 4px;
+    min-width: 20px;
+    transition: width 0.3s ease;
+}
+
+.chart-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Dark Mode Styles */
+.dark-mode {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+.dark-mode .card {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3) !important;
+}
+
+.dark-mode .card-header {
+    background-color: #2d2d2d !important;
+    border-bottom: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .table {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .table th {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+}
+
+.dark-mode .table td {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+}
+
+.dark-mode .table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: #252525 !important;
+}
+
+.dark-mode .form-control {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #2d2d2d !important;
+    border-color: #007bff !important;
+    color: #e0e0e0 !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+.dark-mode .form-select {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e0e0e0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e") !important;
+}
+
+.dark-mode .form-select:focus {
+    background-color: #2d2d2d !important;
+    border-color: #007bff !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modal-content {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modal-header {
+    background-color: #2d2d2d !important;
+    border-bottom: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .modal-footer {
+    background-color: #2d2d2d !important;
+    border-top: 1px solid #333 !important;
+}
+
+.dark-mode .dropdown-menu {
+    background-color: #2d2d2d !important;
+    border: 1px solid #333 !important;
+}
+
+.dark-mode .dropdown-item {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .dropdown-item:hover,
+.dark-mode .dropdown-item:focus {
+    background-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .dropdown-divider {
+    border-color: #333 !important;
+}
+
+.dark-mode .alert {
+    background-color: #2d2d2d !important;
+    border: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .alert-success {
+    background-color: #1e3a2e !important;
+    border-color: #28a745 !important;
+    color: #d4edda !important;
+}
+
+.dark-mode .btn-outline-secondary {
+    color: #e0e0e0 !important;
+    border-color: #6c757d !important;
+}
+
+.dark-mode .btn-outline-secondary:hover {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #fff !important;
+}
+
+.dark-mode .text-muted {
+    color: #adb5bd !important;
+}
+
+.dark-mode .border {
+    border-color: #333 !important;
+}
+
+.dark-mode .border-info {
+    border-color: #17a2b8 !important;
+}
+
+.dark-mode .border-warning {
+    border-color: #ffc107 !important;
+}
+
+.dark-mode .border-success {
+    border-color: #28a745 !important;
+}
+
+.dark-mode .border-primary {
+    border-color: #007bff !important;
+}
+
+.dark-mode .border-danger {
+    border-color: #dc3545 !important;
+}
+
+.dark-mode .border-secondary {
+    border-color: #6c757d !important;
+}
+
+.dark-mode footer {
+    background-color: #1f1f1f !important;
+    border-top: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.dark-mode .form-label {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .badge {
+    color: #fff !important;
+}
+
+.dark-mode pre {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #333 !important;
+}
+
+.dark-mode .list-group-item {
+    background-color: #1e1e1e !important;
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .nav-link {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .nav-link:hover {
+    color: #fff !important;
+}
+
+.dark-mode .pagination .page-link {
+    background-color: #2d2d2d !important;
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .pagination .page-link:hover {
+    background-color: #404040 !important;
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .pagination .page-item.active .page-link {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.dark-mode input[type="date"],
+.dark-mode input[type="number"],
+.dark-mode input[type="text"],
+.dark-mode textarea {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* Dark mode untuk elemen khusus */
+.dark-mode .sticky-top {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .sticky-top.bg-white {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .bg-white {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .bg-light {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .bg-primary .card-header,
+.dark-mode .bg-info .card-header {
+    background-color: #1f1f1f !important;
+}
+
+.dark-mode .chart-container {
+    background-color: transparent !important;
+}
+
+.dark-mode canvas {
+    background-color: transparent !important;
+}
+
+.dark-mode .btn-group .btn {
+    border-color: #333 !important;
+}
+
+.dark-mode .btn-outline-primary {
+    color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.dark-mode .btn-outline-primary:hover {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #fff !important;
+}
+
+.dark-mode .float-end {
+    color: inherit !important;
+}
+
+.dark-mode .table-responsive {
+    border: 1px solid #333 !important;
+}
+
+.dark-mode .table thead th {
+    background-color: #2d2d2d !important;
+    border-color: #333 !important;
+}
+
+.dark-mode .card.border-primary {
+    border-color: #007bff !important;
+}
+
+.dark-mode .card.border-info {
+    border-color: #17a2b8 !important;
+}
+
+.dark-mode .card.border-success {
+    border-color: #28a745 !important;
+}
+
+.dark-mode .card.border-warning {
+    border-color: #ffc107 !important;
+}
+
+.dark-mode .card.border-danger {
+    border-color: #dc3545 !important;
+}
+
+.dark-mode .card.border-secondary {
+    border-color: #6c757d !important;
+}
+
+.dark-mode small {
+    color: #adb5bd !important;
+}
+
+.dark-mode .text-center {
+    color: inherit !important;
+}
+
+.dark-mode .card-text {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .btn-close:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25) !important;
+}
+
+.dark-mode .form-control::placeholder {
+    color: #adb5bd !important;
+}
+
+.dark-mode .form-select option {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+/* Status badges dalam dark mode */
+.dark-mode .badge {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark-mode .status-available {
+    background-color: #1e3a2e !important;
+    color: #d4edda !important;
+}
+
+.dark-mode .status-in-use {
+    background-color: #3a2e1e !important;
+    color: #fff3cd !important;
+}
+
+.dark-mode .status-maintenance {
+    background-color: #3a1e1e !important;
+    color: #f8d7da !important;
+}
+
+.dark-mode .status-disposed {
+    background-color: #2e1e1e !important;
+    color: #f5c6cb !important;
+}
+
+/* Loading spinner */
+.dark-mode .fa-spinner {
+    color: #007bff !important;
+}
+
+/* Hover effects */
+.dark-mode .table tbody tr:hover {
+    background-color: #2a2a2a !important;
+}
+
+.dark-mode .card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
+}
+
+/* Button hover states */
+.dark-mode .btn-sm:hover {
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+/* Chart.js tooltip styling */
+.dark-mode .chartjs-tooltip {
+    background-color: #2d2d2d !important;
+    border: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Scrollbar untuk dark mode */
+.dark-mode ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.dark-mode ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Focus states */
+.dark-mode .btn:focus,
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Disabled states */
+.dark-mode .btn:disabled,
+.dark-mode .form-control:disabled,
+.dark-mode .form-select:disabled {
+    background-color: #1a1a1a !important;
+    border-color: #2a2a2a !important;
+    color: #6c757d !important;
+}
+
+/* Table responsive wrapper */
+.dark-mode .table-responsive {
+    background-color: #1e1e1e !important;
+}
+
+/* Card dengan background khusus */
+.dark-mode .card.bg-primary,
+.dark-mode .card.bg-info,
+.dark-mode .card.bg-success,
+.dark-mode .card.bg-warning,
+.dark-mode .card.bg-danger {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Smooth transitions for all elements */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Fix untuk table header yang masih putih - Override semua kemungkinan */
+.dark-mode .table > thead > tr > th,
+.dark-mode table > thead > tr > th,
+.dark-mode .table-sm > thead > tr > th,
+.dark-mode .table-striped > thead > tr > th {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+}
+
+/* Override Bootstrap CSS variables */
+.dark-mode {
+    --bs-table-bg: #1e1e1e !important;
+    --bs-table-color: #e0e0e0 !important;
+    --bs-table-striped-bg: #252525 !important;
+    --bs-table-hover-bg: #2a2a2a !important;
+    --bs-border-color: #333 !important;
+}
+
+/* Force override untuk dinamically generated tables */
+.dark-mode [id*="Table"] table th,
+.dark-mode [id*="Table"] thead th,
+.dark-mode #categoryTable table th,
+.dark-mode #branchTable table th {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+}
+
+.dark-mode [id*="Table"] table td,
+.dark-mode #categoryTable table td,
+.dark-mode #branchTable table td {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+    border-color: #333 !important;
+}
+
+/* Media queries untuk responsive dark mode */
+@media (max-width: 768px) {
+    .dark-mode .table-responsive {
+        border: 1px solid #333 !important;
+        background-color: #1e1e1e !important;
+    }
+    
+    .dark-mode .card {
+        margin-bottom: 1rem;
+    }
+    
+    .dark-mode .navbar-toggler {
+        border-color: #333 !important;
+    }
+    
+    .dark-mode .navbar-toggler-icon {
+        filter: invert(1);
+    }
+}
+
+/* Print styles untuk dark mode */
+@media print {
+    .dark-mode * {
+        background-color: white !important;
+        color: black !important;
+        border-color: black !important;
+    }
+}
+
+/* Ensure proper contrast for all text elements */
+.dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5, .dark-mode h6 {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode p, .dark-mode span, .dark-mode div {
+    color: inherit;
+}
+
+/* Fix untuk elemen yang mungkin memiliki warna teks yang tidak sesuai */
+.dark-mode .text-dark {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .text-secondary {
+    color: #adb5bd !important;
+}
+
+/* Final touches untuk konsistensi dark mode */
+.dark-mode input[type="search"] {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .form-check-input {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+}
+
+.dark-mode .form-check-input:checked {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.dark-mode .form-check-label {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .form-range {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .form-range::-webkit-slider-thumb {
+    background-color: #007bff !important;
+}
+
+.dark-mode .form-range::-moz-range-thumb {
+    background-color: #007bff !important;
+    border: none !important;
+}
+
+.dark-mode .input-group-text {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .list-group {
+    background-color: #1e1e1e !important;
+}
+
+.dark-mode .list-group-item {
+    background-color: #1e1e1e !important;
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .list-group-item:hover {
+    background-color: #2a2a2a !important;
+}
+
+.dark-mode .list-group-item.active {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+/* Breadcrumb */
+.dark-mode .breadcrumb {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .breadcrumb-item {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .breadcrumb-item.active {
+    color: #adb5bd !important;
+}
+
+/* Progress bars */
+.dark-mode .progress {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .progress-bar {
+    background-color: #007bff !important;
+}
+
+/* Tooltips */
+.dark-mode .tooltip .tooltip-inner {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .tooltip .tooltip-arrow {
+    border-top-color: #2d2d2d !important;
+}
+
+/* Popovers */
+.dark-mode .popover {
+    background-color: #2d2d2d !important;
+    border: 1px solid #333 !important;
+}
+
+.dark-mode .popover-header {
+    background-color: #404040 !important;
+    border-bottom: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .popover-body {
+    color: #e0e0e0 !important;
+}
+
+/* Accordion */
+.dark-mode .accordion-item {
+    background-color: #1e1e1e !important;
+    border: 1px solid #333 !important;
+}
+
+.dark-mode .accordion-header {
+    background-color: #2d2d2d !important;
+}
+
+.dark-mode .accordion-button {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: none !important;
+}
+
+.dark-mode .accordion-button:not(.collapsed) {
+    background-color: #404040 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .accordion-body {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+}
+
+/* Offcanvas */
+.dark-mode .offcanvas {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .offcanvas-header {
+    border-bottom: 1px solid #333 !important;
+}
+
+/* Toast */
+.dark-mode .toast {
+    background-color: #2d2d2d !important;
+    border: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .toast-header {
+    background-color: #404040 !important;
+    border-bottom: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Spinner */
+.dark-mode .spinner-border {
+    color: #007bff !important;
+}
+
+.dark-mode .spinner-grow {
+    color: #007bff !important;
+}
+
+/* Close button untuk dark mode */
+.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%) !important;
+    opacity: 0.8 !important;
+}
+
+.dark-mode .btn-close:hover {
+    opacity: 1 !important;
+}
+
+/* Ensure all text is readable */
+.dark-mode * {
+    border-color: #333;
+}
+
+.dark-mode *:not(.btn):not(.badge):not(.alert) {
+    color: inherit;
+}
+
+/* Override any remaining light mode text */
+.dark-mode .text-black {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .bg-white {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .bg-light {
+    background-color: #2d2d2d !important;
+    color: #e0e0e0 !important;
+}

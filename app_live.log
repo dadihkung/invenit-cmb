@@ -1,0 +1,342 @@
+2025/11/05 13:44:56 [DEBUG] Database: Initializing database connection
+2025/11/05 13:44:56 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/05 13:44:56 [DEBUG] Database: Testing connection with ping
+2025/11/05 13:44:56 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/05 13:44:56 [INFO] Main: Starting Optimized InvenIT Inventory System
+2025/11/05 13:44:56 [INFO] Main: Go version: go1.24.7, CPUs: 16
+2025/11/05 13:44:56 [DEBUG] Database: Checking database connection
+2025/11/05 13:44:56 [DEBUG] Database: Connection check successful
+2025/11/05 13:44:56 [INFO] Main: Database connection verified and optimized
+2025/11/05 13:44:56 [DEBUG] Routes: Setting up application routes
+2025/11/05 13:44:56 [INFO] Routes: Successfully configured all routes
+2025/11/05 13:44:56 [INFO] Main: Optimized InvenIT Server starting on :8082
+2025/11/05 13:44:56 [INFO] Main: Access at: http://localhost:8082
+2025/11/05 13:44:56 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/05 13:44:56 [INFO] Main: Performance optimizations enabled
+2025/11/05 13:45:56 [DEBUG] HTTP: GET / from 127.0.0.1:45702
+2025/11/05 13:45:56 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:45710
+2025/11/05 13:45:56 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45714
+2025/11/05 13:45:56 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:45730
+2025/11/05 13:45:56 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:45:56 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:1 UsingItems:128 MaintainingItems:7 DisposingItems:12 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:45:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45734
+2025/11/05 13:45:59 [DEBUG] HTTP: GET /inventory from 127.0.0.1:45748
+2025/11/05 13:45:59 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:45760
+2025/11/05 13:45:59 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:45768
+2025/11/05 13:45:59 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:45:59 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:45:59 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:45784
+2025/11/05 13:45:59 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45786
+2025/11/05 13:46:15 [DEBUG] HTTP: PUT /api/inventory/76 from 127.0.0.1:58494
+2025/11/05 13:46:15 [DEBUG] UpdateInventory: Starting update for ID 76
+2025/11/05 13:46:15 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:TEST-76-13:37:07 Description:Testing if edit works SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:0 Manufacturer: ModelVersion: AssetTag: RoomOrSublocation: Status:DISPOSING RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu: CustomSpecsJSON: DivisionID:<nil> DivisionName: BranchID:<nil> BranchName: AssignedTo: AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 13:46:15 [DEBUG] UpdateInventory: Executing UPDATE query for ID 76
+2025/11/05 13:46:15 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 13:46:15 [DEBUG] UpdateInventory: Successfully updated item ID 76
+2025/11/05 13:46:20 [DEBUG] HTTP: GET /inventory from 127.0.0.1:58504
+2025/11/05 13:46:20 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:58508
+2025/11/05 13:46:20 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:58524
+2025/11/05 13:46:20 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:46:20 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:46:20 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:58528
+2025/11/05 13:46:21 [DEBUG] HTTP: GET /inventory from 127.0.0.1:58536
+2025/11/05 13:46:22 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:58540
+2025/11/05 13:46:22 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:58544
+2025/11/05 13:46:22 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:46:22 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:58556
+2025/11/05 13:46:22 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:46:30 [DEBUG] HTTP: PUT /api/inventory/100 from 127.0.0.1:43274
+2025/11/05 13:46:30 [DEBUG] UpdateInventory: Starting update for ID 100
+2025/11/05 13:46:30 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:WORKING TEST Description:Should work now SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:0 Manufacturer: ModelVersion: AssetTag:UNIQUE_100 RoomOrSublocation: Status:DISPOSING RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu: CustomSpecsJSON: DivisionID:<nil> DivisionName: BranchID:<nil> BranchName: AssignedTo: AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 13:46:30 [DEBUG] UpdateInventory: Executing UPDATE query for ID 100
+2025/11/05 13:46:30 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 13:46:30 [DEBUG] UpdateInventory: Successfully updated item ID 100
+2025/11/05 13:46:30 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43282
+2025/11/05 13:46:54 [DEBUG] HTTP: GET /inventory from 127.0.0.1:40188
+2025/11/05 13:46:55 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:57440
+2025/11/05 13:46:55 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:57444
+2025/11/05 13:46:55 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:57438
+2025/11/05 13:46:55 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:46:55 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:46:59 [DEBUG] HTTP: DELETE /api/inventory/100 from 127.0.0.1:57446
+2025/11/05 13:46:59 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57458
+2025/11/05 13:47:02 [DEBUG] HTTP: DELETE /api/inventory/76 from 127.0.0.1:57462
+2025/11/05 13:47:07 [DEBUG] HTTP: DELETE /api/inventory/76 from 127.0.0.1:55150
+2025/11/05 13:47:09 [DEBUG] HTTP: GET /inventory from 127.0.0.1:55166
+2025/11/05 13:47:09 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:55178
+2025/11/05 13:47:09 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55192
+2025/11/05 13:47:09 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55196
+2025/11/05 13:47:09 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:09 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:11 [DEBUG] HTTP: GET /inventory from 127.0.0.1:55210
+2025/11/05 13:47:12 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55224
+2025/11/05 13:47:12 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:55238
+2025/11/05 13:47:12 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55242
+2025/11/05 13:47:12 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:12 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:14 [DEBUG] HTTP: GET /inventory from 127.0.0.1:55258
+2025/11/05 13:47:14 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55262
+2025/11/05 13:47:14 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:14 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:14 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55270
+2025/11/05 13:47:14 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:55284
+2025/11/05 13:47:17 [DEBUG] HTTP: DELETE /api/inventory/76 from 127.0.0.1:60988
+2025/11/05 13:47:21 [DEBUG] HTTP: GET /inventory from 127.0.0.1:60996
+2025/11/05 13:47:21 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:32768
+2025/11/05 13:47:21 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:32778
+2025/11/05 13:47:21 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:21 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:32784
+2025/11/05 13:47:21 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:23 [DEBUG] HTTP: GET /inventory from 127.0.0.1:32786
+2025/11/05 13:47:23 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:32788
+2025/11/05 13:47:23 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:32790
+2025/11/05 13:47:23 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:32800
+2025/11/05 13:47:23 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:23 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:26 [DEBUG] HTTP: DELETE /api/inventory/76 from 127.0.0.1:52688
+2025/11/05 13:47:30 [DEBUG] HTTP: DELETE /api/inventory/76 from 127.0.0.1:52692
+2025/11/05 13:47:30 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:52698
+2025/11/05 13:47:35 [DEBUG] HTTP: DELETE /api/inventory/149 from 127.0.0.1:60014
+2025/11/05 13:47:40 [DEBUG] HTTP: GET /inventory from 127.0.0.1:60030
+2025/11/05 13:47:40 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:60036
+2025/11/05 13:47:40 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:60038
+2025/11/05 13:47:40 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:60050
+2025/11/05 13:47:40 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:40 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:41 [DEBUG] HTTP: GET /inventory from 127.0.0.1:60058
+2025/11/05 13:47:41 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:60060
+2025/11/05 13:47:41 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:60066
+2025/11/05 13:47:41 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:60074
+2025/11/05 13:47:41 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:41 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:42 [DEBUG] HTTP: GET /dashboard from 127.0.0.1:60086
+2025/11/05 13:47:43 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:60100
+2025/11/05 13:47:43 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 13:47:43 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:60114
+2025/11/05 13:47:43 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:60130
+2025/11/05 13:47:43 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:146 PlanningItems:1 AcquitingItems:1 UsingItems:125 MaintainingItems:7 DisposingItems:12 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 13:47:43 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:60136
+2025/11/05 13:47:44 [DEBUG] HTTP: GET /inventory from 127.0.0.1:60142
+2025/11/05 13:47:44 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:60150
+2025/11/05 13:47:44 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:60166
+2025/11/05 13:47:44 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:60158
+2025/11/05 13:47:44 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:44 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:47 [DEBUG] HTTP: DELETE /api/inventory/149 from 127.0.0.1:42802
+2025/11/05 13:47:50 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:42818
+2025/11/05 13:47:52 [DEBUG] HTTP: GET /inventory from 127.0.0.1:42830
+2025/11/05 13:47:53 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:42836
+2025/11/05 13:47:53 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:53 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42848
+2025/11/05 13:47:53 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:42856
+2025/11/05 13:47:53 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:53 [DEBUG] HTTP: GET /inventory from 127.0.0.1:42860
+2025/11/05 13:47:54 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42870
+2025/11/05 13:47:54 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:42866
+2025/11/05 13:47:54 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:42882
+2025/11/05 13:47:54 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:47:54 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:47:59 [DEBUG] HTTP: DELETE /api/inventory/149 from 127.0.0.1:50686
+2025/11/05 13:47:59 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:50692
+2025/11/05 13:48:01 [DEBUG] HTTP: GET /inventory from 127.0.0.1:50708
+2025/11/05 13:48:02 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:50740
+2025/11/05 13:48:02 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:50752
+2025/11/05 13:48:02 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:02 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:50724
+2025/11/05 13:48:02 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:48:09 [DEBUG] HTTP: GET /inventory from 127.0.0.1:48452
+2025/11/05 13:48:09 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:48478
+2025/11/05 13:48:09 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:09 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:48474
+2025/11/05 13:48:09 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:48460
+2025/11/05 13:48:09 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:48:25 [DEBUG] HTTP: PUT /api/inventory/181 from 127.0.0.1:48322
+2025/11/05 13:48:25 [DEBUG] UpdateInventory: Starting update for ID 181
+2025/11/05 13:48:25 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:6 CategoryName: CategoryType: Name:CCTV  Cab.Semarang Description: SerialNumber: LicenseKey: PurchaseDate:2025-10-14 WarrantyExpiry:2030-10-14 Merek:AM-511BK Cost:3.5e+06 Manufacturer: ModelVersion:Intel®  HD Graphics 4600 AssetTag: RoomOrSublocation:cabang Semarang Status:DISPOSING RamMemory:RAM 16GB StorageCapacity:SSD 512 GB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel®  Core™  i5-4590 CustomSpecsJSON: DivisionID:<nil> DivisionName: BranchID:<nil> BranchName: AssignedTo: AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 13:48:25 [DEBUG] UpdateInventory: Executing UPDATE query for ID 181
+2025/11/05 13:48:25 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 13:48:25 [DEBUG] UpdateInventory: Successfully updated item ID 181
+2025/11/05 13:48:33 [DEBUG] HTTP: GET /inventory from 127.0.0.1:48330
+2025/11/05 13:48:33 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:48332
+2025/11/05 13:48:33 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:48336
+2025/11/05 13:48:33 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48342
+2025/11/05 13:48:34 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:48358
+2025/11/05 13:48:34 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:34 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:48:37 [DEBUG] HTTP: GET /inventory from 127.0.0.1:42242
+2025/11/05 13:48:37 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:42274
+2025/11/05 13:48:37 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:42258
+2025/11/05 13:48:37 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:37 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42286
+2025/11/05 13:48:37 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:48:45 [DEBUG] HTTP: PUT /api/inventory/180 from 127.0.0.1:39388
+2025/11/05 13:48:45 [DEBUG] UpdateInventory: Starting update for ID 180
+2025/11/05 13:48:45 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:6 CategoryName: CategoryType: Name:Monitoring Cab.Semarang Description: SerialNumber: LicenseKey: PurchaseDate:2025-10-14 WarrantyExpiry:2030-10-14 Merek:AM-511BK Cost:3.5e+06 Manufacturer: ModelVersion:Intel®  HD Graphics 4600 AssetTag: RoomOrSublocation:cabang Semarang Status:DISPOSING RamMemory:RAM 16GB StorageCapacity:SSD 512 GB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel®  Core™  i5-4590 CustomSpecsJSON: DivisionID:<nil> DivisionName: BranchID:<nil> BranchName: AssignedTo: AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 13:48:45 [DEBUG] UpdateInventory: Executing UPDATE query for ID 180
+2025/11/05 13:48:45 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 13:48:45 [DEBUG] UpdateInventory: Successfully updated item ID 180
+2025/11/05 13:48:48 [DEBUG] HTTP: GET /inventory from 127.0.0.1:39404
+2025/11/05 13:48:49 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:39420
+2025/11/05 13:48:49 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:49 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:39436
+2025/11/05 13:48:49 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:39416
+2025/11/05 13:48:49 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:48:50 [DEBUG] HTTP: GET /inventory from 127.0.0.1:39446
+2025/11/05 13:48:50 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:39468
+2025/11/05 13:48:50 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 13:48:50 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:39452
+2025/11/05 13:48:50 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:39454
+2025/11/05 13:48:50 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 13:49:23 [DEBUG] HTTP: PUT /api/inventory/181 from 127.0.0.1:41050
+2025/11/05 13:49:23 [DEBUG] UpdateInventory: Starting update for ID 181
+2025/11/05 13:49:23 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:6 CategoryName: CategoryType: Name:CCTV  Cab.Semarang Description: SerialNumber: LicenseKey: PurchaseDate:2025-10-14 WarrantyExpiry:2030-10-14 Merek:AM-511BK Cost:3.5e+06 Manufacturer: ModelVersion:Intel®  HD Graphics 4600 AssetTag: RoomOrSublocation:cabang Semarang Status:DISPOSING RamMemory:RAM 16GB StorageCapacity:SSD 512 GB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel®  Core™  i5-4590 CustomSpecsJSON: DivisionID:0xc000592500 DivisionName: BranchID:0xc000592508 BranchName: AssignedTo:adasdas AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 13:49:23 [DEBUG] UpdateInventory: Executing UPDATE query for ID 181
+2025/11/05 13:49:23 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 13:49:23 [DEBUG] UpdateInventory: Successfully updated item ID 181
+2025/11/05 13:49:23 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:41060
+2025/11/05 13:55:45 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48482
+2025/11/05 13:55:55 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:38220
+2025/11/05 13:56:36 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:36398
+2025/11/05 14:41:46 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:37318
+2025/11/05 14:41:47 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:37334
+2025/11/05 14:41:52 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:37348
+2025/11/05 14:41:59 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57624
+2025/11/05 14:42:24 [DEBUG] HTTP: GET /inventory from 127.0.0.1:37868
+2025/11/05 14:42:24 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:35216
+2025/11/05 14:42:25 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:35222
+2025/11/05 14:42:25 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:35230
+2025/11/05 14:42:25 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:35234
+2025/11/05 14:42:25 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 14:42:25 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 14:42:31 [DEBUG] HTTP: GET /dashboard from 127.0.0.1:35240
+2025/11/05 14:42:31 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:35248
+2025/11/05 14:42:31 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:35252
+2025/11/05 14:42:31 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/05 14:42:31 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:147 PlanningItems:1 AcquitingItems:1 UsingItems:124 MaintainingItems:7 DisposingItems:14 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/05 14:42:31 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:35268
+2025/11/05 14:42:31 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:35280
+2025/11/05 14:42:40 [DEBUG] HTTP: GET /inventory from 127.0.0.1:46988
+2025/11/05 14:42:41 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:46990
+2025/11/05 14:42:41 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:46998
+2025/11/05 14:42:41 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 14:42:41 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 14:42:41 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:47008
+2025/11/05 14:42:45 [DEBUG] HTTP: GET /inventory from 127.0.0.1:52978
+2025/11/05 14:42:45 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:52988
+2025/11/05 14:42:45 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:52992
+2025/11/05 14:42:45 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:53004
+2025/11/05 14:42:45 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 14:42:45 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 14:42:52 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53018
+2025/11/05 14:42:54 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53028
+2025/11/05 14:43:26 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:49542
+2025/11/05 14:43:36 [DEBUG] HTTP: GET /api/inventory/126/logs from 127.0.0.1:58922
+2025/11/05 14:43:36 [DEBUG] GetInventoryLogs: Starting logs retrieval for inventory ID: 126
+2025/11/05 14:43:36 [DEBUG] GetInventoryLogs: Retrieved 0 logs for inventory ID: 126
+2025/11/05 14:44:25 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34808
+2025/11/05 14:44:32 [DEBUG] HTTP: GET /api/inventory/122/logs from 127.0.0.1:34818
+2025/11/05 14:44:32 [DEBUG] GetInventoryLogs: Starting logs retrieval for inventory ID: 122
+2025/11/05 14:44:32 [DEBUG] GetInventoryLogs: Retrieved 0 logs for inventory ID: 122
+2025/11/05 14:44:51 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43114
+2025/11/05 14:44:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34014
+2025/11/05 14:47:17 [DEBUG] HTTP: PUT /api/inventory/122 from 127.0.0.1:33404
+2025/11/05 14:47:17 [DEBUG] UpdateInventory: Starting update for ID 122
+2025/11/05 14:47:17 [DEBUG] UpdateInventory: Decoded item: {ID:0 CategoryID:9 CategoryName: CategoryType: Name:Monitoring CR Cabang Jatinegara  Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Epson L3210 Cost:0 Manufacturer:EPSON ModelVersion:Epson L3210 AssetTag: RoomOrSublocation: Status:DISPOSING RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu: CustomSpecsJSON: DivisionID:0xc000012310 DivisionName: BranchID:0xc000012318 BranchName: AssignedTo: AssignedDate: ReturnDate: AssignmentNotes: UpdatedAt:}
+2025/11/05 14:47:17 [DEBUG] UpdateInventory: Executing UPDATE query for ID 122
+2025/11/05 14:47:17 [DEBUG] UpdateInventory: Rows affected: 1
+2025/11/05 14:47:17 [DEBUG] UpdateInventory: Successfully updated item ID 122
+2025/11/05 14:47:18 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:33406
+2025/11/05 14:47:29 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47094
+2025/11/05 14:47:31 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47110
+2025/11/05 14:47:32 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47112
+2025/11/05 14:47:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56298
+2025/11/05 14:47:39 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56306
+2025/11/05 14:47:54 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:59394
+2025/11/05 14:48:08 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54938
+2025/11/05 14:48:29 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46576
+2025/11/05 14:48:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54002
+2025/11/05 14:48:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48976
+2025/11/05 14:49:11 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:50066
+2025/11/05 14:50:34 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:57480
+2025/11/05 14:50:49 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:55284
+2025/11/05 14:50:52 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:55290
+2025/11/05 14:52:59 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52960
+2025/11/05 14:52:59 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52966
+2025/11/05 14:53:00 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52972
+2025/11/05 14:53:00 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52988
+2025/11/05 14:53:00 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52990
+2025/11/05 14:53:00 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52998
+2025/11/05 14:53:00 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:53002
+2025/11/05 14:53:02 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:53016
+2025/11/05 14:53:03 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:53026
+2025/11/05 14:54:21 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:51344
+2025/11/05 14:54:30 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:40886
+2025/11/05 14:54:40 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:36866
+2025/11/05 14:54:42 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:36878
+2025/11/05 14:54:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:36882
+2025/11/05 14:54:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:36898
+2025/11/05 14:54:44 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:36906
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43346
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43360
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43366
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43374
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43378
+2025/11/05 14:54:45 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43392
+2025/11/05 14:54:51 [DEBUG] HTTP: GET /inventory from 127.0.0.1:43396
+2025/11/05 14:54:52 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:43410
+2025/11/05 14:54:52 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:43424
+2025/11/05 14:54:52 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:43426
+2025/11/05 14:54:52 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 14:54:52 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 14:54:52 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43438
+2025/11/05 14:55:12 [DEBUG] HTTP: GET /inventory from 127.0.0.1:42898
+2025/11/05 14:55:13 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:42906
+2025/11/05 14:55:13 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42904
+2025/11/05 14:55:13 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:42918
+2025/11/05 14:55:13 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/05 14:55:13 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/05 14:55:13 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:42928
+2025/11/05 14:55:42 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56260
+2025/11/05 14:55:48 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:42780
+2025/11/05 14:55:53 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:42788
+2025/11/05 14:55:59 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48086
+2025/11/05 15:01:12 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:60268
+2025/11/06 06:42:16 [DEBUG] HTTP: GET / from 127.0.0.1:45642
+2025/11/06 08:38:15 [DEBUG] HTTP: GET / from 127.0.0.1:51694
+2025/11/06 08:38:15 [DEBUG] HTTP: GET /static/images/asset-lifecycle-management-infog.png from 127.0.0.1:51708
+2025/11/06 08:38:15 [DEBUG] HTTP: GET /static/js/table-filter.js from 127.0.0.1:51722
+2025/11/06 08:38:15 [DEBUG] HTTP: GET /static/js/theme-lang.js from 127.0.0.1:51736
+2025/11/06 08:38:15 [DEBUG] HTTP: GET /static/css/style.css from 127.0.0.1:51750
+2025/11/06 08:38:16 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:51766
+2025/11/06 08:38:16 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:51770
+2025/11/06 08:38:16 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:51778
+2025/11/06 08:38:16 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/06 08:38:16 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:147 PlanningItems:1 AcquitingItems:1 UsingItems:123 MaintainingItems:7 DisposingItems:15 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/06 08:38:16 [DEBUG] HTTP: GET /static/icon/cmb_favicon.png from 127.0.0.1:51782
+2025/11/06 08:38:17 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:51786
+2025/11/06 08:46:26 [DEBUG] HTTP: GET / from 127.0.0.1:33704
+2025/11/06 08:46:27 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:33714
+2025/11/06 08:46:27 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/06 08:46:27 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:147 PlanningItems:1 AcquitingItems:1 UsingItems:123 MaintainingItems:7 DisposingItems:15 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/11/06 08:46:27 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:33720
+2025/11/06 08:46:27 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:33736
+2025/11/06 08:46:28 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:33744
+2025/11/06 08:46:35 [DEBUG] HTTP: GET /inventory from 127.0.0.1:60218
+2025/11/06 08:46:35 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:60222
+2025/11/06 08:46:35 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:60236
+2025/11/06 08:46:35 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/06 08:46:35 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/06 08:46:35 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:60240
+2025/11/06 08:46:36 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:60244
+2025/11/06 08:47:09 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46534
+2025/11/06 08:47:40 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:47990
+2025/11/06 08:47:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48002
+2025/11/06 08:47:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48016
+2025/11/06 08:47:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48020
+2025/11/06 08:47:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48030
+2025/11/06 08:47:43 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48038
+2025/11/06 08:49:10 [DEBUG] HTTP: GET /reports from 127.0.0.1:58818
+2025/11/06 08:49:11 [DEBUG] HTTP: GET /api/reports/cost-analysis from 127.0.0.1:58832
+2025/11/06 08:49:11 [DEBUG] HTTP: GET /api/reports/assignment-history from 127.0.0.1:58840
+2025/11/06 09:01:54 [INFO] Main: Shutting down server...
+2025/11/06 09:01:54 [INFO] Main: Server gracefully stopped

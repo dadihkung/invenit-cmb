@@ -1,0 +1,104 @@
+2025/10/23 14:04:36 [DEBUG] Database: Initializing database connection
+2025/10/23 14:04:36 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/23 14:04:36 [DEBUG] Database: Testing connection with ping
+2025/10/23 14:04:36 [INFO] Database: Successfully connected to database
+2025/10/23 14:04:36 [INFO] Main: Starting InvenIT Inventory System
+2025/10/23 14:04:36 [DEBUG] Database: Checking database connection
+2025/10/23 14:04:36 [DEBUG] Database: Connection check successful
+2025/10/23 14:04:36 [INFO] Main: Database connection verified
+2025/10/23 14:04:36 [DEBUG] Routes: Setting up application routes
+2025/10/23 14:04:36 [INFO] Routes: Successfully configured all routes
+2025/10/23 14:04:36 [INFO] Main: InvenIT Server starting on :8082
+2025/10/23 14:04:36 [INFO] Main: Access at: http://localhost:8082
+2025/10/23 14:04:36 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/23 14:04:45 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:50166
+2025/10/23 14:04:45 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:04:45 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:05:15 [DEBUG] HTTP: GET /divisions from 127.0.0.1:47546
+2025/10/23 14:05:28 [DEBUG] HTTP: GET /divisions from 127.0.0.1:43600
+2025/10/23 14:05:36 [DEBUG] HTTP: GET / from 127.0.0.1:43650
+2025/10/23 14:05:36 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:43662
+2025/10/23 14:05:37 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:43672
+2025/10/23 14:05:37 [DEBUG] GetStats: Starting stats retrieval
+2025/10/23 14:05:37 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:149 PlanningItems:1 AcquitingItems:0 UsingItems:127 MaintainingItems:7 DisposingItems:14 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/10/23 14:05:37 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43680
+2025/10/23 14:05:38 [DEBUG] HTTP: GET /divisions from 127.0.0.1:43684
+2025/10/23 14:06:15 [DEBUG] HTTP: GET /divisions from 127.0.0.1:53842
+2025/10/23 14:06:55 [DEBUG] HTTP: GET /divisions from 127.0.0.1:55772
+2025/10/23 14:06:55 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55788
+2025/10/23 14:06:55 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:06:55 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:07:02 [DEBUG] HTTP: GET /inventory from 127.0.0.1:55802
+2025/10/23 14:07:03 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:55806
+2025/10/23 14:07:03 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55822
+2025/10/23 14:07:03 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:07:03 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:07:03 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55838
+2025/10/23 14:07:03 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:55840
+2025/10/23 14:08:21 [DEBUG] HTTP: GET /inventory from 127.0.0.1:45534
+2025/10/23 14:08:21 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:45548
+2025/10/23 14:08:22 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45564
+2025/10/23 14:08:22 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:45558
+2025/10/23 14:08:22 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:45566
+2025/10/23 14:08:22 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:08:22 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:08:25 [DEBUG] HTTP: GET /divisions from 127.0.0.1:53496
+2025/10/23 14:08:25 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:53510
+2025/10/23 14:08:25 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:08:25 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:08:27 [DEBUG] HTTP: GET /inventory from 127.0.0.1:53524
+2025/10/23 14:08:27 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:53532
+2025/10/23 14:08:27 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:53540
+2025/10/23 14:08:27 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:53550
+2025/10/23 14:08:27 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:08:27 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:08:27 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53554
+2025/10/23 14:08:53 [DEBUG] HTTP: GET /categories from 127.0.0.1:40094
+2025/10/23 14:08:53 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:40100
+2025/10/23 14:08:55 [DEBUG] HTTP: GET /branches from 127.0.0.1:49876
+2025/10/23 14:08:55 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:49882
+2025/10/23 14:09:26 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:56228
+2025/10/23 14:10:19 [DEBUG] HTTP: GET /categories from 127.0.0.1:51604
+2025/10/23 14:10:20 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:51614
+2025/10/23 14:10:22 [DEBUG] HTTP: GET /divisions from 127.0.0.1:51624
+2025/10/23 14:10:23 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:51638
+2025/10/23 14:10:23 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:10:23 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:10:25 [DEBUG] HTTP: GET /categories from 127.0.0.1:44972
+2025/10/23 14:10:26 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:44976
+2025/10/23 14:10:29 [DEBUG] HTTP: GET /divisions from 127.0.0.1:44980
+2025/10/23 14:10:30 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:44986
+2025/10/23 14:10:30 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:10:30 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:11:05 [DEBUG] HTTP: GET /branches from 127.0.0.1:54060
+2025/10/23 14:11:06 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:54068
+2025/10/23 14:11:26 [DEBUG] HTTP: GET /branches from 127.0.0.1:54030
+2025/10/23 14:11:26 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:54040
+2025/10/23 14:11:27 [DEBUG] HTTP: GET /divisions from 127.0.0.1:54048
+2025/10/23 14:11:28 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:54062
+2025/10/23 14:11:28 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:11:28 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:11:30 [DEBUG] HTTP: GET /inventory from 127.0.0.1:54076
+2025/10/23 14:11:30 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:54084
+2025/10/23 14:11:31 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:54096
+2025/10/23 14:11:31 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54106
+2025/10/23 14:11:31 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:54114
+2025/10/23 14:11:31 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:11:31 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:11:32 [DEBUG] HTTP: GET /inventory from 127.0.0.1:54118
+2025/10/23 14:11:34 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:54122
+2025/10/23 14:11:34 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:54138
+2025/10/23 14:11:34 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:11:34 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:11:34 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54152
+2025/10/23 14:11:34 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:54158
+2025/10/23 14:13:02 [DEBUG] HTTP: GET /inventory from 127.0.0.1:54430
+2025/10/23 14:13:03 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:54440
+2025/10/23 14:13:03 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:54450
+2025/10/23 14:13:03 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:54452
+2025/10/23 14:13:03 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:13:03 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 14:13:03 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54458
+2025/10/23 14:14:00 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:53916
+2025/10/23 14:14:16 [INFO] Main: Shutting down server...
+2025/10/23 14:14:16 [INFO] Main: Server gracefully stopped

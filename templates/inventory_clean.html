@@ -1,0 +1,309 @@
+{{define "content"}}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-box"></i> <span data-lang-en="Inventory Management" data-lang-id="Manajemen Inventaris">Inventory Management</span></h2>
+            <button class="btn btn-primary" onclick="showAddModal()">
+                <i class="fas fa-plus"></i> <span data-lang-en="Add Item" data-lang-id="Tambah Item">Add Item</span>
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter">
+                            <option value="" data-lang-en="All Status" data-lang-id="Semua Status">All Status</option>
+                            <option value="PLANNING" data-lang-en="Planning" data-lang-id="Perencanaan">Planning</option>
+                            <option value="ACQUITING" data-lang-en="Acquiring" data-lang-id="Pengadaan">Acquiring</option>
+                            <option value="AKTIF" data-lang-en="Aktif" data-lang-id="Digunakan">Aktif</option>
+                            <option value="MAINTAINING" data-lang-en="Maintaining" data-lang-id="Pemeliharaan">Maintaining</option>
+                            <option value="DISPOSED" data-lang-en="Disposed" data-lang-id="Pemusnahan">Disposed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="" data-lang-en="All Categories" data-lang-id="Semua Kategori">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="branchFilter">
+                            <option value="" data-lang-en="All Branches" data-lang-id="Semua Cabang">All Branches</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" id="searchInput" data-placeholder-en="Search items..." data-placeholder-id="Cari item..." placeholder="Search items...">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span data-lang-en="Showing" data-lang-id="Menampilkan">Showing</span> 
+                        <span id="showingStart">0</span> - <span id="showingEnd">0</span> 
+                        <span data-lang-en="of" data-lang-id="dari">of</span> 
+                        <span id="totalItems">0</span> 
+                        <span data-lang-en="items" data-lang-id="item">items</span>
+                    </div>
+                    <div>
+                        <select class="form-select form-select-sm" id="itemsPerPage" style="width: auto; display: inline-block;">
+                            <option value="10">10 per page</option>
+                            <option value="25">25 per page</option>
+                            <option value="50">50 per page</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th data-lang-en="Name" data-lang-id="Nama">Name</th>
+                                <th data-lang-en="Category" data-lang-id="Kategori">Category</th>
+                                <th data-lang-en="Status" data-lang-id="Status">Status</th>
+                                <th data-lang-en="Age" data-lang-id="Umur">Age</th>
+                                <th data-lang-en="Assigned To" data-lang-id="Ditugaskan Kepada">Assigned To</th>
+                                <th data-lang-en="Division" data-lang-id="Divisi">Division</th>
+                                <th data-lang-en="Branch" data-lang-id="Cabang">Branch</th>
+                                <th data-lang-en="Cost" data-lang-id="Biaya">Cost</th>
+                                <th data-lang-en="Actions" data-lang-id="Aksi">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <nav aria-label="Inventory pagination">
+                    <ul class="pagination justify-content-center" id="paginationControls">
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade" id="itemModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" data-lang-en="Add Item" data-lang-id="Tambah Item">Add Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    
+                    <!-- Basic Information -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" data-lang-en="Name *" data-lang-id="Nama *">Name *</label>
+                            <input type="text" class="form-control" id="itemName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-lang-en="Category *" data-lang-id="Kategori *">Category *</label>
+                            <select class="form-select" id="itemCategory" required>
+                                <option value="" data-lang-en="Select Category" data-lang-id="Pilih Kategori">Select Category</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="itemDescription" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Identification -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Serial Number</label>
+                            <input type="text" class="form-control" id="itemSerial">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Asset Tag</label>
+                            <input type="text" class="form-control" id="itemAssetTag">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">License Key</label>
+                            <input type="text" class="form-control" id="itemLicenseKey">
+                        </div>
+                    </div>
+
+                    <!-- Manufacturer Details -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Manufacturer</label>
+                            <input type="text" class="form-control" id="itemManufacturer">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Merek</label>
+                            <input type="text" class="form-control" id="itemMerek">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Model/Version</label>
+                            <input type="text" class="form-control" id="itemModelVersion">
+                        </div>
+                    </div>
+
+                    <!-- Technical Specifications -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">RAM Memory</label>
+                            <input type="text" class="form-control" id="itemRamMemory" placeholder="e.g., 16GB">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Storage Capacity</label>
+                            <input type="text" class="form-control" id="itemStorageCapacity" placeholder="e.g., 512GB SSD">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Operating System</label>
+                            <input type="text" class="form-control" id="itemOperatingSystem" placeholder="e.g., Windows 11 Pro">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Processor/CPU</label>
+                            <input type="text" class="form-control" id="itemProcessorCpu" placeholder="e.g., Intel Core i7">
+                        </div>
+                    </div>
+
+                    <!-- Status and Assignment -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Status *</label>
+                            <select class="form-select" id="itemStatus" required>
+                                <option value="PLANNING">Planning</option>
+                                <option value="ACQUITING">Acquiring</option>
+                                <option value="AKTIF">Aktif</option>
+                                <option value="MAINTAINING">Maintaining</option>
+                                <option value="DISPOSED">Disposed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Division</label>
+                            <select class="form-select" id="itemDivision">
+                                <option value="">Select Division</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" id="itemBranch">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Assigned To</label>
+                            <input type="text" class="form-control" id="itemAssignedTo">
+                        </div>
+                    </div>
+
+                    <!-- Financial Information -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Cost (Rp)</label>
+                            <input type="number" class="form-control" id="itemCost" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Purchase Date</label>
+                            <input type="date" class="form-control" id="itemPurchaseDate">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Warranty Expiry</label>
+                            <input type="date" class="form-control" id="itemWarrantyExpiry">
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Room/Sublocation</label>
+                            <input type="text" class="form-control" id="itemRoomOrSublocation" placeholder="e.g., Office 301, Server Rack A">
+                        </div>
+                    </div>
+
+                    <!-- Assignment Dates -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Assigned Date</label>
+                            <input type="date" class="form-control" id="itemAssignedDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Return Date</label>
+                            <input type="date" class="form-control" id="itemReturnDate">
+                        </div>
+                    </div>
+
+                    <!-- Assignment Notes -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Assignment Notes</label>
+                            <textarea class="form-control" id="itemAssignmentNotes" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Custom Specifications (JSON) -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Custom Specifications (JSON)</label>
+                            <textarea class="form-control" id="itemCustomSpecs" rows="3" placeholder='e.g., {"graphics": "NVIDIA RTX 3060", "ports": "4x USB 3.0"}'></textarea>
+                            <small class="form-text text-muted">Optional: Additional specifications in JSON format</small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-lang-en="Cancel" data-lang-id="Batal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveItem()" data-lang-en="Save" data-lang-id="Simpan">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Item Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-lang-en="Item Details" data-lang-id="Detail Item">Item Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" id="detailTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#detailInfo" data-lang-en="Information" data-lang-id="Informasi">Information</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#detailHistory" data-lang-en="History" data-lang-id="Riwayat">History</a>
+                    </li>
+                </ul>
+                <div class="tab-content mt-3">
+                    <div class="tab-pane fade show active" id="detailInfo">
+                        <div id="itemDetails"></div>
+                    </div>
+                    <div class="tab-pane fade" id="detailHistory">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th data-lang-en="Date" data-lang-id="Tanggal">Date</th>
+                                        <th data-lang-en="Event" data-lang-id="Kejadian">Event</th>
+                                        <th data-lang-en="Details" data-lang-id="Detail">Details</th>
+                                        <th data-lang-en="User" data-lang-id="Pengguna">User</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

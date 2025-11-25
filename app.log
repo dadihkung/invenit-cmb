@@ -1,0 +1,14 @@
+2025/11/19 09:23:13 [DEBUG] Database: Initializing database connection
+2025/11/19 09:23:13 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/19 09:23:13 [DEBUG] Database: Testing connection with ping
+2025/11/19 09:23:13 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/19 09:23:13 [INFO] Main: Starting InvenIT Inventory System
+2025/11/19 09:23:13 [DEBUG] Database: Checking database connection
+2025/11/19 09:23:13 [DEBUG] Database: Connection check successful
+2025/11/19 09:23:13 [INFO] Main: Database connection verified
+2025/11/19 09:23:13 [DEBUG] Routes: Setting up application routes
+2025/11/19 09:23:13 [INFO] Routes: Successfully configured all routes
+2025/11/19 09:23:13 [INFO] Main: InvenIT Server starting on :8082
+2025/11/19 09:23:13 [INFO] Main: Access at: http://localhost:8082
+2025/11/19 09:23:13 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/19 09:23:13 [FATAL] Main: Server failed to start: listen tcp :8082: bind: address already in use

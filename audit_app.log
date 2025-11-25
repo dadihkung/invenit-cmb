@@ -1,0 +1,254 @@
+2025/10/13 14:10:51 [DEBUG] Database: Initializing database connection
+2025/10/13 14:10:51 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/13 14:10:51 [DEBUG] Database: Testing connection with ping
+2025/10/13 14:10:51 [INFO] Database: Successfully connected to database
+2025/10/13 14:10:51 [INFO] Main: Starting InvenIT Inventory System
+2025/10/13 14:10:51 [DEBUG] Database: Checking database connection
+2025/10/13 14:10:51 [DEBUG] Database: Connection check successful
+2025/10/13 14:10:51 [INFO] Main: Database connection verified
+2025/10/13 14:10:51 [DEBUG] Routes: Setting up application routes
+2025/10/13 14:10:51 [INFO] Routes: Successfully configured all routes
+2025/10/13 14:10:51 [INFO] Main: InvenIT Server starting on :8082
+2025/10/13 14:10:51 [INFO] Main: Access at: http://localhost:8082
+2025/10/13 14:10:51 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/13 14:11:08 [DEBUG] HTTP: GET / from 127.0.0.1:45432
+2025/10/13 14:11:09 [DEBUG] HTTP: GET /static/css/style.css from 127.0.0.1:45438
+2025/10/13 14:11:09 [DEBUG] HTTP: GET /static/js/theme-lang.js from 127.0.0.1:45446
+2025/10/13 14:11:09 [DEBUG] HTTP: GET /static/js/table-filter.js from 127.0.0.1:45448
+2025/10/13 14:11:10 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:45458
+2025/10/13 14:11:10 [DEBUG] GetStats: Starting stats retrieval
+2025/10/13 14:11:10 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:16 AvailableItems:2 InUseItems:6 MaintenanceItems:0 TotalBranches:5 TotalCategories:5}
+2025/10/13 14:11:10 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:45474
+2025/10/13 14:11:10 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45476
+2025/10/13 14:11:10 [DEBUG] HTTP: GET /api/assignments from 127.0.0.1:45490
+2025/10/13 14:11:11 [DEBUG] HTTP: GET /static/icon/cmb_favicon.png from 127.0.0.1:45492
+2025/10/13 14:50:16 [DEBUG] HTTP: GET / from 127.0.0.1:49048
+2025/10/13 14:50:17 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:49056
+2025/10/13 14:50:17 [DEBUG] HTTP: GET /api/assignments from 127.0.0.1:49062
+2025/10/13 14:50:17 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:49066
+2025/10/13 14:50:17 [DEBUG] GetStats: Starting stats retrieval
+2025/10/13 14:50:17 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:16 AvailableItems:2 InUseItems:6 MaintenanceItems:0 TotalBranches:5 TotalCategories:5}
+2025/10/13 14:50:17 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:49072
+2025/10/13 15:18:44 [DEBUG] HTTP: GET /inventory from 127.0.0.1:38192
+2025/10/13 15:18:44 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:38236
+2025/10/13 15:18:44 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:18:44 [DEBUG] GetCategories: Retrieved 5 categories
+2025/10/13 15:18:45 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:38244
+2025/10/13 15:22:04 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52360
+2025/10/13 15:22:04 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:22:04 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:Direktur Utama Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Zenboox UX371EA Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   Iris Xe Graphic AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:16 GB StorageCapacity:SSD 1 TB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel Core i7-1165G7}
+2025/10/13 15:22:04 [DEBUG] Validation: Item validation passed
+2025/10/13 15:22:04 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:Direktur Utama Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Zenboox UX371EA Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   Iris Xe Graphic AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:16 GB StorageCapacity:SSD 1 TB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel Core i7-1165G7}
+2025/10/13 15:22:04 [DEBUG] CreateInventory: Successfully created inventory item with ID: 35
+2025/10/13 15:22:05 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:40062
+2025/10/13 15:23:58 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:47782
+2025/10/13 15:23:58 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:23:58 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:DIREKTUR Legal, HC  GA Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Zenboox UX360CA Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   UHD Graphics 620 & NVIDIA GeForce MX130 AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:8 GB StorageCapacity:HDD 512 GB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel Core-M3 7Y30}
+2025/10/13 15:23:58 [DEBUG] Validation: Item validation passed
+2025/10/13 15:23:58 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:DIREKTUR Legal, HC  GA Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Zenboox UX360CA Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   UHD Graphics 620 & NVIDIA GeForce MX130 AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:8 GB StorageCapacity:HDD 512 GB OperatingSystem:Windows 11 PRO ProcessorCpu:Processor Intel Core-M3 7Y30}
+2025/10/13 15:23:58 [DEBUG] CreateInventory: Successfully created inventory item with ID: 36
+2025/10/13 15:23:58 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47788
+2025/10/13 15:25:13 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:53428
+2025/10/13 15:25:13 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:25:13 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:DIREKTUR KEUANGAN Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Vivobook S15  OLED S5506MA ULTA7 Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   Iris Xe Graphic AssetTag: Location: Status:In Use RamMemory:RAM 16GB StorageCapacity:M.2 NVME SSD 512 GB OperatingSystem:Windows 11 ProcessorCpu:Processor Intel Core i7-13700H}
+2025/10/13 15:25:13 [DEBUG] Validation: Item validation passed
+2025/10/13 15:25:13 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:DIREKTUR KEUANGAN Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Asus Vivobook S15  OLED S5506MA ULTA7 Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   Iris Xe Graphic AssetTag: Location: Status:In Use RamMemory:RAM 16GB StorageCapacity:M.2 NVME SSD 512 GB OperatingSystem:Windows 11 ProcessorCpu:Processor Intel Core i7-13700H}
+2025/10/13 15:25:13 [DEBUG] CreateInventory: Successfully created inventory item with ID: 37
+2025/10/13 15:25:13 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53432
+2025/10/13 15:25:44 [DEBUG] HTTP: PUT /api/inventory/37 from 127.0.0.1:43240
+2025/10/13 15:25:48 [DEBUG] HTTP: PUT /api/inventory/37 from 127.0.0.1:50520
+2025/10/13 15:25:53 [DEBUG] HTTP: PUT /api/inventory/37 from 127.0.0.1:50532
+2025/10/13 15:26:09 [DEBUG] HTTP: GET /inventory from 127.0.0.1:50114
+2025/10/13 15:26:09 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:50130
+2025/10/13 15:26:10 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:50146
+2025/10/13 15:26:10 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:26:10 [DEBUG] GetCategories: Retrieved 5 categories
+2025/10/13 15:26:10 [DEBUG] HTTP: GET /static/icon/cmb_favicon_rounded.svg from 127.0.0.1:50148
+2025/10/13 15:28:18 [DEBUG] HTTP: GET /categories from 127.0.0.1:35256
+2025/10/13 15:28:18 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:35260
+2025/10/13 15:28:18 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:28:18 [DEBUG] GetCategories: Retrieved 5 categories
+2025/10/13 15:28:21 [DEBUG] HTTP: GET /categories from 127.0.0.1:35264
+2025/10/13 15:28:21 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:35280
+2025/10/13 15:28:21 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:28:21 [DEBUG] GetCategories: Retrieved 5 categories
+2025/10/13 15:28:51 [DEBUG] HTTP: POST /api/categories from 127.0.0.1:55142
+2025/10/13 15:28:51 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55154
+2025/10/13 15:28:51 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:28:51 [DEBUG] GetCategories: Retrieved 6 categories
+2025/10/13 15:28:57 [DEBUG] HTTP: GET /inventory from 127.0.0.1:49412
+2025/10/13 15:28:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:49416
+2025/10/13 15:28:58 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:49426
+2025/10/13 15:28:58 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:28:58 [DEBUG] GetCategories: Retrieved 6 categories
+2025/10/13 15:37:37 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:46162
+2025/10/13 15:37:37 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:37:37 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:6 CategoryName: CategoryType: Name:IT Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:LENOVO 10149 Cost:3e+06 Manufacturer: ModelVersion:Graphic Intel ®   HD Graphics 4400 & NVIDIA GeForce AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 4GB StorageCapacity:HDD 1TB OperatingSystem:windows 7  ProcessorCpu:Processor Intel ®   Core ™  i3-4130T}
+2025/10/13 15:37:37 [DEBUG] Validation: Item validation passed
+2025/10/13 15:37:37 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:6 CategoryName: CategoryType: Name:IT Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:LENOVO 10149 Cost:3e+06 Manufacturer: ModelVersion:Graphic Intel ®   HD Graphics 4400 & NVIDIA GeForce AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 4GB StorageCapacity:HDD 1TB OperatingSystem:windows 7  ProcessorCpu:Processor Intel ®   Core ™  i3-4130T}
+2025/10/13 15:37:37 [DEBUG] CreateInventory: Successfully created inventory item with ID: 38
+2025/10/13 15:37:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46168
+2025/10/13 15:38:10 [DEBUG] HTTP: GET /categories from 127.0.0.1:42068
+2025/10/13 15:38:10 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42082
+2025/10/13 15:38:10 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:38:10 [DEBUG] GetCategories: Retrieved 6 categories
+2025/10/13 15:38:27 [DEBUG] HTTP: POST /api/categories from 127.0.0.1:54574
+2025/10/13 15:38:27 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:54576
+2025/10/13 15:38:27 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:38:27 [DEBUG] GetCategories: Retrieved 7 categories
+2025/10/13 15:38:31 [DEBUG] HTTP: GET /inventory from 127.0.0.1:54588
+2025/10/13 15:38:32 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:54592
+2025/10/13 15:38:32 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:38:32 [DEBUG] GetCategories: Retrieved 7 categories
+2025/10/13 15:38:32 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54602
+2025/10/13 15:41:21 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:52546
+2025/10/13 15:41:21 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:41:21 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:7 CategoryName: CategoryType: Name:Main Server Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:O.E.M Cost:0 Manufacturer: ModelVersion:- AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 512GB StorageCapacity:1-120gb | 2-8TB | 3-8TB OperatingSystem:windows server 2008 ProcessorCpu:Processor Intel ®  XEON E5-2683}
+2025/10/13 15:41:21 [DEBUG] Validation: Item validation passed
+2025/10/13 15:41:21 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:7 CategoryName: CategoryType: Name:Main Server Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:O.E.M Cost:0 Manufacturer: ModelVersion:- AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 512GB StorageCapacity:1-120gb | 2-8TB | 3-8TB OperatingSystem:windows server 2008 ProcessorCpu:Processor Intel ®  XEON E5-2683}
+2025/10/13 15:41:21 [DEBUG] CreateInventory: Successfully created inventory item with ID: 39
+2025/10/13 15:41:21 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:52550
+2025/10/13 15:42:07 [DEBUG] HTTP: GET /categories from 127.0.0.1:33872
+2025/10/13 15:42:08 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:33876
+2025/10/13 15:42:08 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:42:08 [DEBUG] GetCategories: Retrieved 7 categories
+2025/10/13 15:42:21 [DEBUG] HTTP: POST /api/categories from 127.0.0.1:42480
+2025/10/13 15:42:22 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:42482
+2025/10/13 15:42:22 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:42:22 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:42:27 [DEBUG] HTTP: GET /inventory from 127.0.0.1:58286
+2025/10/13 15:42:27 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:58302
+2025/10/13 15:42:27 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:58318
+2025/10/13 15:42:27 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:42:27 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:44:08 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:56268
+2025/10/13 15:44:08 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:44:08 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description:- SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:44:08 [DEBUG] Validation: Item validation passed
+2025/10/13 15:44:08 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description:- SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:44:08 [ERROR] Database operation 'create inventory item' failed: Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:44:08 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:44:49 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:51430
+2025/10/13 15:44:49 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:44:49 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description:- SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:44:49 [DEBUG] Validation: Item validation passed
+2025/10/13 15:44:49 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description:- SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:44:49 [ERROR] Database operation 'create inventory item' failed: Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:44:49 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:44:56 [DEBUG] HTTP: GET /inventory from 127.0.0.1:36448
+2025/10/13 15:44:56 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:36460
+2025/10/13 15:44:56 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:44:56 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:44:57 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:36476
+2025/10/13 15:46:40 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:47042
+2025/10/13 15:46:40 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:46:40 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:46:40 [DEBUG] Validation: Item validation passed
+2025/10/13 15:46:40 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber:- LicenseKey:- PurchaseDate: WarrantyExpiry: Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:46:40 [ERROR] Database operation 'create inventory item' failed: Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:46:40 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:47:11 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:43062
+2025/10/13 15:47:11 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:47:11 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber:- LicenseKey:- PurchaseDate:2025-12-10 WarrantyExpiry:2030-12-10 Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:47:11 [DEBUG] Validation: Item validation passed
+2025/10/13 15:47:11 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber:- LicenseKey:- PurchaseDate:2025-12-10 WarrantyExpiry:2030-12-10 Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer:- ModelVersion:- AssetTag:- Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem:- ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:47:11 [ERROR] Database operation 'create inventory item' failed: Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:47:11 [ERROR] /var/www/invenIT.simcmbonline.com/controllers/error_handler.go:64 inventory-system/controllers.DatabaseErrorHandler - Error 1062 (23000): Duplicate entry '-' for key 'asset_tag'
+2025/10/13 15:47:33 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:41504
+2025/10/13 15:47:33 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 15:47:33 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber: LicenseKey: PurchaseDate:2025-12-10 WarrantyExpiry:2030-12-10 Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer: ModelVersion: AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem: ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:47:33 [DEBUG] Validation: Item validation passed
+2025/10/13 15:47:33 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:8 CategoryName: CategoryType: Name:NAS Description: SerialNumber: LicenseKey: PurchaseDate:2025-12-10 WarrantyExpiry:2030-12-10 Merek:QNAP 8BAY TS-873U-RP Cost:0 Manufacturer: ModelVersion: AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 8GB StorageCapacity:HDD 16TB OperatingSystem: ProcessorCpu:AMD R-Series RX-421ND}
+2025/10/13 15:47:33 [DEBUG] CreateInventory: Successfully created inventory item with ID: 44
+2025/10/13 15:47:34 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:41510
+2025/10/13 15:48:09 [DEBUG] HTTP: DELETE /api/inventory/6 from 127.0.0.1:40186
+2025/10/13 15:48:10 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:40194
+2025/10/13 15:48:17 [DEBUG] HTTP: DELETE /api/inventory/4 from 127.0.0.1:44006
+2025/10/13 15:48:18 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44008
+2025/10/13 15:48:23 [DEBUG] HTTP: DELETE /api/inventory/30 from 127.0.0.1:44012
+2025/10/13 15:48:23 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44026
+2025/10/13 15:48:28 [DEBUG] HTTP: GET /inventory from 127.0.0.1:35914
+2025/10/13 15:48:28 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:35930
+2025/10/13 15:48:28 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:35934
+2025/10/13 15:48:28 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:48:28 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:48:35 [DEBUG] HTTP: DELETE /api/inventory/4 from 127.0.0.1:53466
+2025/10/13 15:48:35 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53480
+2025/10/13 15:48:41 [DEBUG] HTTP: DELETE /api/inventory/4 from 127.0.0.1:53484
+2025/10/13 15:48:41 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53496
+2025/10/13 15:48:45 [DEBUG] HTTP: DELETE /api/inventory/23 from 127.0.0.1:58988
+2025/10/13 15:48:46 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:58992
+2025/10/13 15:48:50 [DEBUG] HTTP: GET /inventory from 127.0.0.1:59006
+2025/10/13 15:48:50 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:59018
+2025/10/13 15:48:50 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:59020
+2025/10/13 15:48:50 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:48:50 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:48:56 [DEBUG] HTTP: DELETE /api/inventory/31 from 127.0.0.1:41438
+2025/10/13 15:48:56 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:41448
+2025/10/13 15:49:02 [DEBUG] HTTP: DELETE /api/inventory/4 from 127.0.0.1:41460
+2025/10/13 15:49:03 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:41472
+2025/10/13 15:49:16 [DEBUG] HTTP: DELETE /api/inventory/2 from 127.0.0.1:43902
+2025/10/13 15:49:16 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43916
+2025/10/13 15:49:21 [DEBUG] HTTP: DELETE /api/inventory/25 from 127.0.0.1:43924
+2025/10/13 15:49:21 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:43934
+2025/10/13 15:49:32 [DEBUG] HTTP: DELETE /api/inventory/26 from 127.0.0.1:45216
+2025/10/13 15:49:32 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45232
+2025/10/13 15:50:06 [DEBUG] HTTP: GET /assignments from 127.0.0.1:57662
+2025/10/13 15:50:06 [DEBUG] HTTP: GET /api/assignments from 127.0.0.1:57672
+2025/10/13 15:50:06 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:57684
+2025/10/13 15:50:06 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:57692
+2025/10/13 15:50:06 [DEBUG] GetBranches: Starting branch retrieval
+2025/10/13 15:50:06 [DEBUG] GetBranches: Retrieved 5 branches
+2025/10/13 15:50:53 [DEBUG] HTTP: GET /inventory from 127.0.0.1:56740
+2025/10/13 15:50:54 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56746
+2025/10/13 15:50:54 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:56754
+2025/10/13 15:50:54 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:50:54 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:51:34 [DEBUG] HTTP: PUT /api/inventory/38 from 127.0.0.1:49026
+2025/10/13 15:51:43 [DEBUG] HTTP: PUT /api/inventory/38 from 127.0.0.1:41432
+2025/10/13 15:52:08 [DEBUG] HTTP: PUT /api/inventory/38 from 127.0.0.1:50930
+2025/10/13 15:53:26 [DEBUG] HTTP: DELETE /api/inventory/1 from 127.0.0.1:44540
+2025/10/13 15:53:26 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44544
+2025/10/13 15:53:30 [DEBUG] HTTP: DELETE /api/inventory/3 from 127.0.0.1:44560
+2025/10/13 15:53:31 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44570
+2025/10/13 15:53:32 [DEBUG] HTTP: GET /inventory from 127.0.0.1:44580
+2025/10/13 15:53:33 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44588
+2025/10/13 15:53:33 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:44602
+2025/10/13 15:53:33 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:53:33 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:53:34 [DEBUG] HTTP: GET /inventory from 127.0.0.1:44612
+2025/10/13 15:53:34 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44622
+2025/10/13 15:53:34 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:44626
+2025/10/13 15:53:34 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 15:53:34 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 15:53:39 [DEBUG] HTTP: DELETE /api/inventory/1 from 127.0.0.1:44508
+2025/10/13 15:53:40 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44522
+2025/10/13 15:53:43 [DEBUG] HTTP: DELETE /api/inventory/3 from 127.0.0.1:44532
+2025/10/13 15:53:43 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44536
+2025/10/13 16:02:51 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:38814
+2025/10/13 16:02:51 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 16:02:51 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:Laptop meeting (eks. dirut) Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:ASUS ZENBOOK FLIP S UX371EA Cost:0 Manufacturer: ModelVersion:Graphic Intel Iris Xᵉ Graphics AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 16GB StorageCapacity:SSD 1TB OperatingSystem:Windows 11 ProcessorCpu:Processor Intel® Core™ i7-1165G7 Processor}
+2025/10/13 16:02:51 [DEBUG] Validation: Item validation passed
+2025/10/13 16:02:51 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:Laptop meeting (eks. dirut) Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:ASUS ZENBOOK FLIP S UX371EA Cost:0 Manufacturer: ModelVersion:Graphic Intel Iris Xᵉ Graphics AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 16GB StorageCapacity:SSD 1TB OperatingSystem:Windows 11 ProcessorCpu:Processor Intel® Core™ i7-1165G7 Processor}
+2025/10/13 16:02:51 [DEBUG] CreateInventory: Successfully created inventory item with ID: 45
+2025/10/13 16:02:52 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:38822
+2025/10/13 16:03:22 [DEBUG] HTTP: GET /categories from 127.0.0.1:50426
+2025/10/13 16:03:23 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:50436
+2025/10/13 16:03:23 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 16:03:23 [DEBUG] GetCategories: Retrieved 8 categories
+2025/10/13 16:03:33 [DEBUG] HTTP: POST /api/categories from 127.0.0.1:55400
+2025/10/13 16:03:34 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55410
+2025/10/13 16:03:34 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 16:03:34 [DEBUG] GetCategories: Retrieved 9 categories
+2025/10/13 16:03:37 [DEBUG] HTTP: GET /inventory from 127.0.0.1:34288
+2025/10/13 16:03:37 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34294
+2025/10/13 16:03:38 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:34302
+2025/10/13 16:03:38 [DEBUG] GetCategories: Starting category retrieval
+2025/10/13 16:03:38 [DEBUG] GetCategories: Retrieved 9 categories
+2025/10/13 16:06:47 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:53798
+2025/10/13 16:06:47 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/13 16:06:47 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:6 CategoryName: CategoryType: Name:GA Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Lenovo F0B20009ID Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   HD Graphics Family AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 2GB StorageCapacity:HDD 500GB OperatingSystem:windows 7 ProcessorCpu:Processor Intel ®   Core™  i3-4005U}
+2025/10/13 16:06:47 [DEBUG] Validation: Item validation passed
+2025/10/13 16:06:47 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:6 CategoryName: CategoryType: Name:GA Description: SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek:Lenovo F0B20009ID Cost:0 Manufacturer: ModelVersion:Graphic Intel ®   HD Graphics Family AssetTag: Location:Kantor Pusat Jatinegara Status:In Use RamMemory:RAM 2GB StorageCapacity:HDD 500GB OperatingSystem:windows 7 ProcessorCpu:Processor Intel ®   Core™  i3-4005U}
+2025/10/13 16:06:47 [DEBUG] CreateInventory: Successfully created inventory item with ID: 46
+2025/10/13 16:06:48 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:53812

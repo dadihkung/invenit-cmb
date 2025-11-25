@@ -1,0 +1,156 @@
+Name,Category,Status,Assigned To,Division,Branch,Cost,Age
+Admin CPC Bandung,PC/Komputer,MAINTAINING,Admin CPC Bandung ,ADMIN CPC,Bandung,0,-
+Admin CPC Jaksel,PC/Komputer,USING,Admin CPC Jakarta Selatan,ADMIN,Jakarta Selatan,0,-
+Admin CPC Jatinegara,PC/Komputer,ACQUITING,Admin CPC Jatinegara,CPC,Pusat,0,-
+Admin CPC Surabaya,PC/Komputer,USING,Admin CPC Cabang Surabaya,ADMIN,Surabaya,0,8y 11m
+Admin Depok,PC/Komputer,USING,Admin Cabang Depok,ADMIN,Depok,0,-
+Admin Umum Cab.Bandung,PC/Komputer,USING,Admin Umum Bandung,ADMIN UMUM,Bandung,0,-
+Admin Umum Cabang Surabaya,Mini PC ,DISPOSING,Admin Umum Cabang Surabaya,ADMIN,Surabaya,0,-
+Admin Umum Jaksel,PC/Komputer,USING,Admin Umum Jakarta Selatan,ADMIN,Jakarta Selatan,0,-
+Admin Umum Jatner,PC/Komputer,USING,Admin Umum Jatinegara,ADMIN UMUM,Pusat,0,-
+Andreas Akuntansi,PC/Komputer,USING,Andreas Akunting Jatinegara,AKUNTING,Pusat,0,-
+Andri Akuntansi,Laptop,USING,Andri Akunting Jatinegara,AKUNTING,Pusat,0,-
+Annisa GA,Laptop,USING,Annisa GA Jatinegara,GA,Pusat,0,-
+Annisa GA,PC/Komputer,USING,Annisa GA Jatinegara,GA,Pusat,0,-
+Azis PC Opr.,PC/Komputer,USING,Operasional Jatinegara,OPERASIONAL,Pusat,0,-
+Budi Akuntansi,PC/Komputer,USING,Budi Akunting Jatinegara,AKUNTING,Pusat,0,-
+Cabang Serang,PC/Komputer,USING,Cabang Serang,,Serang,0,-
+CCTV  Cab.Medan,PC/Komputer,USING,CCTV Cabang Medan,,Medan,3500000,1m
+CCTV  Cab.Semarang,PC/Komputer,DISPOSING,Cab.Semarang,OPERASIONAL,Semarang,3500000,1m
+CCTV  Cab.Yogyakarta,PC/Komputer,USING,Cabang Yogyakarta,,Yogyakarta,3500000,1m
+CCTV Cab.Banjarmasin,PC/Komputer,USING,Cabang Banjarmasin,,Banjarmasin,3500000,1m
+Cece RBC,Laptop,MAINTAINING,CECE RBC Jatinegara,RBC,Pusat,0,-
+Cece RBC,PC/Komputer,USING,CECE RBC Jatinegara,RBC,Pusat,0,-
+CPC  Cab.Semarang,PC/Komputer,USING,CPC Semarang,CPC,Semarang,3500000,1m
+CPC  Cab.Yogyakarta,PC/Komputer,USING,CPC Yogyakarta ,CPC,Yogyakarta,3500000,1m
+CPC Barcode Cab.Bandung,Mini PC ,USING,CPC Bandung,CPC,Bandung,0,-
+CPC Barcode Jaksel,Mini PC ,USING,CPC Jakarta Selatan,CPC,Jakarta Selatan,0,-
+CPC Barcode Jatner,Mini PC ,USING,CPC Jatinegara,CPC,Pusat,0,-
+CPC Barcode Surabaya,Mini PC ,USING,CPC Cabang Surabaya,CPC,Surabaya,0,-
+CPC Cab.Bandung,PC/Komputer,USING,CPC Bandung,CPC,Bandung,0,-
+CPC Cab.Banjarmasin,PC/Komputer,USING,CPC Banjarmasin,CPC,Banjarmasin,3500000,1m
+CPC Cab.Medan,PC/Komputer,USING,CPC Cabang Medan ,CPC,Medan,3500000,1m
+CPC Jaksel,PC/Komputer,USING,CPC Jakarta Selatan,CPC,Jakarta Selatan,0,-
+CPC Jatner,PC/Komputer,USING,CPC Jatner,CPC,Pusat,0,-
+CPC Jatner,Barcode Scanner,USING,CPC Jatinegara,CPC,Pusat,0,-
+CPC Jatner,Brecket,USING,CPC Jatinegara,CPC,Pusat,0,-
+Dendy G.A,PC/Komputer,USING,Dendy GA Jatinegara,GA,Pusat,0,-
+Dendy G.A,Laptop,USING,Dendy GA Jatinegara,GA,Pusat,0,-
+DIREKTUR KEUANGAN,Laptop,USING,Direktur Keuangan Jatinegara,Direktur Keuangan ,Pusat,0,-
+DIREKTUR Legal, HC  GA,Laptop,USING,Direktur Legal,HC,& GA,Direktur Legal,Pusat,0,-
+Direktur Utama,Laptop,USING,Dirut Jatinegara,Direktur Utama,Pusat,0,-
+EJ Barat,PC/Komputer,USING,EJ Jakarta Barat ,EJ,Pusat,0,-
+EJ Jakarta Selatan,PC/Komputer,USING,EJ Jakarta Selatan,EJ,Jakarta Selatan,0,-
+EJ Jatinegara,PC/Komputer,USING,Ej Jatinegara,EJ,Pusat,0,-
+EJ Serang,PC/Komputer,USING,EJ Serang ,EJ,Pusat,0,-
+EKO IT,Laptop,USING,Eko IT Jatinegara,IT,Pusat,0,5m
+Eks Pak Wega,PC/Komputer,USING,Exs Pak Wega,,Pusat,0,-
+Fahri Verifikator,PC/Komputer,USING,Fahri Verifikator Jatinegara,VERIFIKATOR,Pusat,0,-
+Fuad,PC/Komputer,USING,Fuad Operasional Jatinegara,OPERASIONAL,Pusat,0,-
+GA,PC/Komputer,USING,Komputer GA Jatinegara,GA,Pusat,0,-
+Galih RBC,PC/Komputer,USING,Galih RBC Jatinegara,RBC,Pusat,0,-
+Galih RBC,Laptop,USING,Galih RBC Jatinegara,RBC,Pusat,0,-
+Hafidz G.A,PC/Komputer,USING,Hafidz GA Jatinegara,GA,Pusat,0,-
+Hartanto KW 5,Laptop,USING,,,,0,-
+Irvan RBC,PC/Komputer,USING,Irvan RBC Jatinegara,RBC,Pusat,0,-
+IT,Switch HUB tp-link ,USING,Server LT 3 Pusat,IT,Pusat,1435000,1d
+KACAB Cab.Bandung,PC/Komputer,USING,Kacab Bandung,KACAB,Bandung,0,-
+Kacab Jaksel,Laptop,USING,KACAB Jakarta Selatan,KACAB,Jakarta Selatan,0,-
+KACAB Semarang,PC/Komputer,USING,KACAB Semarang,KACAB,Semarang,3500000,1m
+Kacab.Banjarmasin,PC/Komputer,USING,KACAB Banjarmasin,KACAB,Banjarmasin,3500000,1m
+KACAB.Medan,PC/Komputer,USING,KACAB Medan,KACAB,Medan,3500000,-
+Kacab.Yogyakarta,PC/Komputer,USING,KACAB Yogyakarta,KACAB,Yogyakarta,3500000,1m
+KANWIL 5 BOC SUDIRMAN,Laptop,USING,,,,0,-
+Kepala Cabang Monitoring,Laptop,USING,Kepala Cabang Monitoring,KACAB,Pusat,0,-
+Koordinator Cab.Bandung,PC/Komputer,USING,Koordinator Bandung,KOORDINATOR,Bandung,0,-
+Koordinator Depok,PC/Komputer,MAINTAINING,Koordinator Depok,KOORDINATOR,Depok,0,-
+Koordinator Jaksel,PC/Komputer,DISPOSING,KOORDINATOR Jakarta Selatan,KOORDINATOR,Jakarta Selatan,0,-
+Koordinator Jaksel,PC/Komputer,DISPOSING,Koordinator Jakarta Selatan,KOORDINATOR,Jakarta Selatan,0,-
+Koordinator Jakut,PC/Komputer,DISPOSING,Koordinator Jakarta Utara,KOORDINATOR,Pusat,0,-
+Koordinator Jatner,PC/Komputer,USING,Koordinator Jatner,KOORDINATOR,Pusat,0,-
+Koordinator RBC ,Laptop,USING,Koordinator RBC (Neri),RBC,Pusat,7750000,2d
+Kuncen Jatinegara,PC/Komputer,USING,Kuncen Jatinegara,KUNCEN,Pusat,0,-
+KW 3 Jatinegara,Laptop,USING,,,,0,-
+Laptop meeting (eks. dirut),Laptop,USING,Laptop Meeting Exs Dirut Jatinegara,GA,Pusat,0,-
+Leader CR,PC/Komputer,USING,Leader CR Jatner,CR,Pusat,0,-
+Lenovo,PC/Komputer,USING,PC Lenovo IT Jatinegara ,IT,Pusat,0,-
+LICENSE Microsoft Office ,Office License,USING,Ridwan ,OPERASIONAL,Pusat,1000000,-
+Main Server,Server,USING,IT Jatinegara,IT,Pusat,0,-
+Mega akuntansi,Laptop,USING,Mega Akunting Jatinegara,AKUNTING,Pusat,0,-
+Miftah,PC/Komputer,USING,,,,0,-
+Monitoring Barat,PC/Komputer,USING,,,,0,-
+Monitoring Cab.Bandung,PC/Komputer,DISPOSING,Monitoring Bandung,MONITORING,Bandung,0,-
+Monitoring Cab.Bandung,PC/Komputer,USING,Monitoring Bandung,MONITORING,Bandung,0,-
+Monitoring Cab.Banjarmasin,PC/Komputer,USING,Monitoring Cabang Banjarmasin,MONITORING,Banjarmasin,3500000,1m
+Monitoring Cab.Medan,PC/Komputer,USING,Monitoring Cabang Medan ,MONITORING,Medan,3500000,1m
+Monitoring Cab.Semarang,PC/Komputer,DISPOSING,Monitoring Cab.Semarang,MONITORING,,3500000,1m
+Monitoring Cab.Yogyakarta,PC/Komputer,USING,Monitoring Yogyakarta,MONITORING,Yogyakarta,3500000,1m
+Monitoring CR  FLM Jaksel,PC/Komputer,USING,Monitoring CR FLM Jakarta Selatan,MONITORING,Jakarta Selatan,0,-
+Monitoring Depok,PC/Komputer,USING,Monitoring Cabang Depok,MONITORING,Depok,0,-
+Monitoring GPS CIT,Mini PC ,USING,Monitoring Jatinegara,MONITORING,Pusat,0,-
+Monitoring Jakut,PC/Komputer,USING,Monitoring Jakut,MONITORING,Pusat,0,1m
+Monitoring Jatner,PC/Komputer,USING,Monitoring Jatner,MONITORING,Pusat,0,1m
+Monitoring Mojokerto Surabaya,PC/Komputer,MAINTAINING,Monitoring Mojokerto Surabaya,MONITORING,Mojokerto Surabaya,0,9y 6m
+Monitoring Serang,Mini PC ,DISPOSING,Monitoring cabang serang,MONITORING,Pusat,0,-
+Monitoring Surabaya,PC/Komputer,MAINTAINING,Monitoring Cabang Surabaya,MONITORING,Surabaya,0,9y 6m
+Muchsin,PC/Komputer,USING,Muchsin Operasional Jatinegara,OPERASIONAL,Pusat,0,-
+Nada Akuntansi,Laptop,USING,Nada Akunting Jatinegara,AKUNTING,Pusat,0,-
+NAS,Storage,USING,IT Jatinegara,IT,Pusat,0,-
+PC/Komputer Cabang Jakarta Barat ,PC/Komputer,USING,PC/Komputer Cabang Jakarta Barat,,Jakarta Barat,3500000,2m
+PC/Komputer Cabang Serang,PC/Komputer,USING,PC/Komputer Cabang Serang,,Serang,3500000,2m
+Printer Admin Umum & CPC ,Printer,USING,Admin Umum & CPC,ADMIN UMUM,Pusat,0,-
+Printer Akunting ,Printer,USING,Akunting Pusat,AKUNTING,Pusat,0,-
+Printer Akunting ,Printer,USING,Akunting Pusat,AKUNTING,Pusat,0,-
+Printer Akunting,Printer,USING,Akunting Jatinegara,AKUNTING,Pusat,0,-
+Printer Barat,Printer,USING,,,,0,-
+Printer CPC BAST 1,Printer,USING,CPC Bandung ,CPC,Bandung,0,-
+Printer CPC BAST 2,Printer,USING,CPC Bandung,CPC,Bandung,0,-
+Printer CPC BAST Epson LX310,Printer,USING,CPC Cabang Medan,CPC,Medan,0,1m
+Printer CPC BAST Epson LX310 Cab.Banjarmasin,Printer,USING,CPC Banjarmasin,CPC,Banjarmasin,0,1m
+Printer CPC BAST Epson LX310 Cabang Medan,Printer,USING,Cabang Medan,CPC,Medan,0,1m
+Printer CPC BAST Epson LX310 Cabang Semarang,Printer,USING,Cabang Semarang,CPC,Semarang,0,1m
+Printer CPC BAST Epson LX310 cabang Yogyakarta,Printer,USING,Cabang Yogyakarta,CPC,Yogyakarta,0,1m
+Printer CPC BAST Jaksel,Printer,USING,CPC Cabang Jakarta Selatan,CPC,Jakarta Selatan,2850000,8m
+Printer CPC BAST Surabaya,Printer,USING,CPC Cabang Surabaya,CPC,Surabaya,2850000,8m
+Printer CPC Pusat 1,Printer,USING,CPC Jatinegara,CPC,Pusat,0,-
+Printer CPC Pusat 2,Printer,USING,CPC Jatinegara,CPC,Pusat,0,-
+Printer Depok Epson L3110,Printer,USING,Cabang Depok,,Depok,0,-
+Printer EPson L110,Printer,USING,,,,0,-
+Printer Epson L310,Printer,USING,Printer Cabang Surabaya,,Surabaya,0,9y 6m
+Printer Epson L350 Cab.Banjarmasin,Printer,USING,Cabang Banjarmasin,,Banjarmasin,0,1m
+Printer Epson L350 Cab.Medan,Printer,USING,Cabang Medan,,Medan,0,1m
+Printer Epson L350 Cabang Semarang,Printer,USING,Cabang Semarang,,Semarang,0,1m
+Printer Epson L350 Cabang Yogyakarta,Printer,USING,Cabang Yogyakarta,,Yogyakarta,0,1m
+Printer Epson L360,Printer,USING,Printer Cabang Surabaya,,Surabaya,0,9y 6m
+Printer GA ,Printer,USING,GA Pusat ,GA,Pusat,0,-
+Printer GA ,Printer,USING,GA Pusat ,GA,Pusat,0,-
+Printer GA ,Printer,USING,GA Pusat,GA,Pusat,0,-
+Printer GA,Printer,USING,GA Pusat,GA,Pusat,0,-
+Printer Jaksel,Printer,USING,Cabang Jakarta Selatan,,Jakarta Selatan,0,-
+Printer Jaksel,Printer,USING,Cabang Jakarta Selatan,,Jakarta Selatan,0,-
+Printer KACAB Jatinegara,Printer,USING,KACAB Jatinegara,KACAB,Pusat,0,-
+Printer l1110,Printer,USING,,,,0,-
+Printer Monitoring CR & Scheduler Pusat,Printer,USING,Monitoirng CR & Scheduler,MONITORING,Pusat,2520000,7m
+Printer Monitoring CR & Scheduler Pusat ,Printer,DISPOSING,Monitoirng CR Cabang Jatinegara,MONITORING,Pusat,0,-
+Printer Monitoring FLM & Koordinator Pusat,Printer,USING,Monitoring FLM & Koordinator,MONITORING,Pusat,0,-
+Printer Monitoring LFM & Koordinator Pusat,Printer,DISPOSING,Printer Monitoring LFM & Koordinator Pusat,MONITORING,Pusat,0,-
+Printer Operasional,Printer,USING,Operational Jatinegara,OPERASIONAL,Pusat,0,-
+Printer RBC,Printer,USING,RBC Jatinegara,RBC,Pusat,0,-
+Printer Serang,Printer,USING,,,,0,-
+Ridwan,PC/Komputer,USING,Ridwan Operasional,OPERASIONAL,Pusat,0,-
+Ridwan,Laptop,USING,Ridwan Operasional,OPERASIONAL,Pusat,0,-
+Scheduler Cab.Bandung,PC/Komputer,DISPOSING,Scheduler Bandung,SCHEDULER ,Bandung,0,-
+Scheduler Cabang Mojokerto Surabaya,Mini PC ,MAINTAINING,Scheduler Mojekerto Surabaya,SCHEDULER ,Mojokerto Surabaya,0,9y 6m
+Scheduler Depok,PC/Komputer,DISPOSING,SCHEDULER Cabang Depok,SCHEDULER ,Depok,0,-
+Scheduler Jakbar,PC/Komputer,USING,Scheduler Jakbar,SCHEDULER ,Jakarta Barat,0,-
+Scheduler Jaksel,PC/Komputer,DISPOSING,Scheduler Jakarta Selatan,SCHEDULER ,Jakarta Selatan,0,-
+Scheduler Jatner,PC/Komputer,USING,Scheduler Jatner,SCHEDULER ,Pusat,0,-
+Scheduler Monitoring Jatner,PC/Komputer,USING,Monitoring Scheduler Jakbar,MONITORING,Pusat,3960000,1d
+Scheduler Surabaya,PC/Komputer,MAINTAINING,Scheduler Cabang Surabaya,SCHEDULER ,Surabaya,0,9y 6m
+Server GA,PC/Komputer,USING,Server OMEGA GA Jatinegara,GA,Pusat,0,-
+Verifikator Cab.Bandung,PC/Komputer,DISPOSING,Verifikator Bandung,VERIFIKATOR,Bandung,0,-
+Verifikator Jaksel,PC/Komputer,DISPOSING,Verifikator Jakarta Selatan,VERIFIKATOR,Jakarta Selatan,0,-
+Verifikator Jatinegara  Jakarta Utara,PC/Komputer,USING,Verifikator Jatinegara,VERIFIKATOR,Pusat,0,-
+Verifikator Surabaya,Mini PC ,DISPOSING,Verifikator Cabang Surabaya,VERIFIKATOR,Surabaya,0,9y 6m
+Yogie,Mini PC ,USING,,,,0,-
+Zahhir Akuntansi,PC/Komputer,USING,Zahhir Akunting Jatinegara,AKUNTING,Pusat,0,-

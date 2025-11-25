@@ -1,0 +1,21 @@
+2025/10/12 16:26:28 [DEBUG] Database: Initializing database connection
+2025/10/12 16:26:28 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/12 16:26:28 [DEBUG] Database: Testing connection with ping
+2025/10/12 16:26:28 [INFO] Database: Successfully connected to database
+2025/10/12 16:26:28 [INFO] Main: Starting InvenIT Inventory System
+2025/10/12 16:26:28 [DEBUG] Database: Checking database connection
+2025/10/12 16:26:28 [DEBUG] Database: Connection check successful
+2025/10/12 16:26:28 [INFO] Main: Database connection verified
+2025/10/12 16:26:28 [DEBUG] Routes: Setting up application routes
+2025/10/12 16:26:28 [INFO] Routes: Successfully configured all routes
+2025/10/12 16:26:28 [INFO] Main: InvenIT Server starting on :8082
+2025/10/12 16:26:28 [INFO] Main: Access at: http://localhost:8082
+2025/10/12 16:26:28 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/12 16:26:31 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:48368
+2025/10/12 16:26:31 [DEBUG] CreateInventory: Starting inventory creation
+2025/10/12 16:26:31 [DEBUG] Validation: Validating inventory item: &{ID:0 CategoryID:1 CategoryName: CategoryType: Name:Deploy Test Description:Testing deployment SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:1 Manufacturer: ModelVersion: AssetTag: Location: Status:Available RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu:}
+2025/10/12 16:26:31 [DEBUG] Validation: Item validation passed
+2025/10/12 16:26:31 [DEBUG] CreateInventory: Attempting to insert item: {ID:0 CategoryID:1 CategoryName: CategoryType: Name:Deploy Test Description:Testing deployment SerialNumber: LicenseKey: PurchaseDate: WarrantyExpiry: Merek: Cost:1 Manufacturer: ModelVersion: AssetTag: Location: Status:Available RamMemory: StorageCapacity: OperatingSystem: ProcessorCpu:}
+2025/10/12 16:26:31 [DEBUG] CreateInventory: Successfully created inventory item with ID: 26
+2025/10/12 16:26:31 [INFO] Main: Shutting down server...
+2025/10/12 16:26:31 [INFO] Main: Server gracefully stopped

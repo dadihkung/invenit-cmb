@@ -1,0 +1,709 @@
+package controllers
+
+import (
+	"encoding/json"
+	"fmt"
+	"inventory-system/models"
+	"log"
+	"net/http"
+	"strconv"
+
+	"github.com/gorilla/mux"
+)
+
+func GetStats(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] GetStats: Starting stats retrieval")
+	var stats models.DashboardStats
+
+	if err := db.QueryRow("SELECT COUNT(*) FROM inventory_items").Scan(&stats.TotalItems); err != nil {
+		log.Printf("[ERROR] GetStats: Failed to get total items: %v", err)
+		http.Error(w, fmt.Sprintf("Database error: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'PLANNING'").Scan(&stats.PlanningItems)
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'ACQUITING'").Scan(&stats.AcquitingItems)
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'USING'").Scan(&stats.UsingItems)
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'MAINTAINING'").Scan(&stats.MaintainingItems)
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'DISPOSING'").Scan(&stats.DisposingItems)
+	db.QueryRow("SELECT COUNT(*) FROM branches").Scan(&stats.TotalBranches)
+	db.QueryRow("SELECT COUNT(*) FROM categories").Scan(&stats.TotalCategories)
+	db.QueryRow("SELECT COUNT(*) FROM divisions").Scan(&stats.TotalDivisions)
+
+	log.Printf("[DEBUG] GetStats: Successfully retrieved stats: %+v", stats)
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(stats)
+}
+
+func GetAnalytics(w http.ResponseWriter, r *http.Request) {
+	var totalValue float64
+	var utilizationRate float64
+	var expiringWarranties int
+	var averageAgeDays float64
+
+	// Calculate total inventory value
+	db.QueryRow("SELECT COALESCE(SUM(cost), 0) FROM inventory_items").Scan(&totalValue)
+
+	// Calculate utilization rate
+	var totalItems, inUseItems int
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items").Scan(&totalItems)
+	db.QueryRow("SELECT COUNT(*) FROM inventory_items WHERE status = 'USING'").Scan(&inUseItems)
+	if totalItems > 0 {
+		utilizationRate = float64(inUseItems) / float64(totalItems) * 100
+	}
+
+	// Count expiring warranties (next 30 days)
+	db.QueryRow(`
+		SELECT COUNT(*) FROM inventory_items 
+		WHERE warranty_expiry IS NOT NULL 
+		AND warranty_expiry BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+	`).Scan(&expiringWarranties)
+
+	// Calculate average age
+	db.QueryRow(`
+		SELECT COALESCE(AVG(DATEDIFF(CURDATE(), purchase_date)), 0) 
+		FROM inventory_items 
+		WHERE purchase_date IS NOT NULL
+	`).Scan(&averageAgeDays)
+
+	analytics := map[string]interface{}{
+		"total_value":         totalValue,
+		"utilization_rate":    utilizationRate,
+		"expiring_warranties": expiringWarranties,
+		"average_age_days":    averageAgeDays,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(analytics)
+}
+
+func GetBranches(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] GetBranches: Starting branch retrieval")
+	rows, err := db.Query("SELECT id, code, name FROM branches ORDER BY name")
+	if err != nil {
+		log.Printf("[ERROR] GetBranches: Database query failed: %v", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": fmt.Sprintf("Database error: %v", err)})
+		return
+	}
+	defer rows.Close()
+
+	var branches []models.Branch
+	for rows.Next() {
+		var b models.Branch
+		if err := rows.Scan(&b.ID, &b.Code, &b.Name); err != nil {
+			log.Printf("[ERROR] GetBranches: Failed to scan row: %v", err)
+			continue
+		}
+		branches = append(branches, b)
+	}
+
+	log.Printf("[DEBUG] GetBranches: Retrieved %d branches", len(branches))
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(branches)
+}
+
+func GetCategories(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] GetCategories: Starting category retrieval")
+	rows, err := db.Query("SELECT id, type, name FROM categories ORDER BY type, name")
+	if err != nil {
+		log.Printf("[ERROR] GetCategories: Database query failed: %v", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": fmt.Sprintf("Database error: %v", err)})
+		return
+	}
+	defer rows.Close()
+
+	var categories []models.Category
+	for rows.Next() {
+		var c models.Category
+		if err := rows.Scan(&c.ID, &c.Type, &c.Name); err != nil {
+			log.Printf("[ERROR] GetCategories: Failed to scan row: %v", err)
+			continue
+		}
+		categories = append(categories, c)
+	}
+
+	log.Printf("[DEBUG] GetCategories: Retrieved %d categories", len(categories))
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(categories)
+}
+
+func GetInventoryItem(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	row := db.QueryRow(`
+		SELECT i.id, i.category_id, c.name as category_name, c.type as category_type, i.name, i.description, 
+		       COALESCE(i.serial_number, ''), COALESCE(i.license_key, ''), 
+		       COALESCE(i.purchase_date, ''), COALESCE(i.warranty_expiry, ''), 
+		       COALESCE(i.merek, ''), COALESCE(i.cost, 0),
+		       COALESCE(i.manufacturer, ''), COALESCE(i.model_version, ''),
+		       COALESCE(i.asset_tag, ''), COALESCE(i.room_or_sublocation, ''),
+		       COALESCE(i.status, 'PLANNING'), COALESCE(i.ram_memory, ''),
+		       COALESCE(i.storage_capacity, ''), COALESCE(i.operating_system, ''),
+		       COALESCE(i.processor_cpu, ''), COALESCE(i.custom_specs_json, ''),
+		       i.division_id, COALESCE(d.name, '') as division_name,
+		       i.branch_id, COALESCE(b.name, '') as branch_name,
+		       COALESCE(i.assigned_to, ''), COALESCE(i.assigned_date, ''),
+		       COALESCE(i.return_date, ''), COALESCE(i.assignment_notes, '')
+		FROM inventory_items i 
+		JOIN categories c ON i.category_id = c.id 
+		LEFT JOIN divisions d ON i.division_id = d.id
+		LEFT JOIN branches b ON i.branch_id = b.id
+		WHERE i.id = ?`, id)
+
+	var item models.InventoryItem
+	err := row.Scan(&item.ID, &item.CategoryID, &item.CategoryName, &item.CategoryType, &item.Name, &item.Description,
+		&item.SerialNumber, &item.LicenseKey, &item.PurchaseDate, &item.WarrantyExpiry,
+		&item.Merek, &item.Cost, &item.Manufacturer, &item.ModelVersion,
+		&item.AssetTag, &item.RoomOrSublocation, &item.Status, &item.RamMemory,
+		&item.StorageCapacity, &item.OperatingSystem, &item.ProcessorCpu, &item.CustomSpecsJSON,
+		&item.DivisionID, &item.DivisionName, &item.BranchID, &item.BranchName,
+		&item.AssignedTo, &item.AssignedDate, &item.ReturnDate, &item.AssignmentNotes)
+
+	if err != nil {
+		http.Error(w, "Item not found", http.StatusNotFound)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(item)
+}
+
+func GetInventory(w http.ResponseWriter, r *http.Request) {
+	rows, err := db.Query(`
+		SELECT i.id, i.category_id, c.name as category_name, c.type as category_type, i.name, i.description, 
+		       COALESCE(i.serial_number, ''), COALESCE(i.license_key, ''), 
+		       COALESCE(i.purchase_date, ''), COALESCE(i.warranty_expiry, ''), 
+		       COALESCE(i.merek, ''), COALESCE(i.cost, 0),
+		       COALESCE(i.manufacturer, ''), COALESCE(i.model_version, ''),
+		       COALESCE(i.asset_tag, ''), COALESCE(i.location, ''),
+		       COALESCE(i.status, 'Available'), COALESCE(i.ram_memory, ''),
+		       COALESCE(i.storage_capacity, ''), COALESCE(i.operating_system, ''),
+		       COALESCE(i.processor_cpu, '')
+		FROM inventory_items i 
+		JOIN categories c ON i.category_id = c.id 
+		ORDER BY i.name`)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+
+	var items []models.InventoryItem
+	for rows.Next() {
+		var item models.InventoryItem
+		rows.Scan(&item.ID, &item.CategoryID, &item.CategoryName, &item.CategoryType, &item.Name, &item.Description,
+			&item.SerialNumber, &item.LicenseKey, &item.PurchaseDate, &item.WarrantyExpiry,
+			&item.Merek, &item.Cost, &item.Manufacturer, &item.ModelVersion,
+			&item.AssetTag, &item.Location, &item.Status, &item.RamMemory,
+			&item.StorageCapacity, &item.OperatingSystem, &item.ProcessorCpu)
+		items = append(items, item)
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(items)
+}
+
+func CreateInventory(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] CreateInventory: Starting inventory creation")
+	var item models.InventoryItem
+	if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
+		log.Printf("[ERROR] CreateInventory: Failed to decode request body: %v", err)
+		ErrorHandler(w, r, err, http.StatusBadRequest, "Invalid JSON data")
+		return
+	}
+
+	// Sanitize input data
+	item.Name = SanitizeInput(item.Name)
+	item.Description = SanitizeInput(item.Description)
+	item.SerialNumber = SanitizeInput(item.SerialNumber)
+	item.Merek = SanitizeInput(item.Merek)
+	item.Manufacturer = SanitizeInput(item.Manufacturer)
+	item.Location = SanitizeInput(item.Location)
+	
+	// Set default status if empty
+	if item.Status == "" {
+		item.Status = "Available"
+	}
+	
+	// Handle asset tag - set to NULL if empty to avoid unique constraint issues
+	var assetTag interface{}
+	if item.AssetTag == "" {
+		assetTag = nil
+	} else {
+		assetTag = item.AssetTag
+	}
+
+	// Validate input data
+	validation := ValidateInventoryItem(&item)
+	if !validation.Valid {
+		SendValidationError(w, r, validation)
+		return
+	}
+
+	// Prepare parameters with nil for empty dates
+	var purchaseDate interface{}
+	var warrantyExpiry interface{}
+
+	if item.PurchaseDate != "" {
+		purchaseDate = item.PurchaseDate
+	} else {
+		purchaseDate = nil
+	}
+
+	if item.WarrantyExpiry != "" {
+		warrantyExpiry = item.WarrantyExpiry
+	} else {
+		warrantyExpiry = nil
+	}
+
+	log.Printf("[DEBUG] CreateInventory: Attempting to insert item: %+v", item)
+	result, err := db.Exec(`
+		INSERT INTO inventory_items (category_id, name, description, serial_number, license_key,
+		                           purchase_date, warranty_expiry, merek, cost, manufacturer,
+		                           model_version, asset_tag, location, status, ram_memory,
+		                           storage_capacity, processor_cpu, operating_system, created_by, created_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+		item.CategoryID, item.Name, item.Description, item.SerialNumber, item.LicenseKey,
+		purchaseDate, warrantyExpiry, item.Merek, item.Cost, item.Manufacturer,
+		item.ModelVersion, assetTag, item.Location, item.Status, item.RamMemory,
+		item.StorageCapacity, item.ProcessorCpu, item.OperatingSystem, "system")
+
+	if err != nil {
+		DatabaseErrorHandler(w, r, err, "create inventory item")
+		return
+	}
+
+	id, err := result.LastInsertId()
+	if err != nil {
+		log.Printf("[ERROR] CreateInventory: Failed to get last insert ID: %v", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": fmt.Sprintf("Failed to get insert ID: %v", err)})
+		return
+	}
+	item.ID = int(id)
+
+	log.Printf("[DEBUG] CreateInventory: Successfully created inventory item with ID: %d", item.ID)
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(item)
+}
+
+func UpdateInventory(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] UpdateInventory: Starting inventory update")
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	var item models.InventoryItem
+	if err := json.NewDecoder(r.Body).Decode(&item); err != nil {
+		log.Printf("[ERROR] UpdateInventory: Failed to decode request body: %v", err)
+		ErrorHandler(w, r, err, http.StatusBadRequest, "Invalid JSON data")
+		return
+	}
+
+	// Sanitize input data
+	item.Name = SanitizeInput(item.Name)
+	item.Description = SanitizeInput(item.Description)
+	item.SerialNumber = SanitizeInput(item.SerialNumber)
+	item.Merek = SanitizeInput(item.Merek)
+	item.Manufacturer = SanitizeInput(item.Manufacturer)
+	item.Location = SanitizeInput(item.Location)
+	
+	// Set default status if empty
+	if item.Status == "" {
+		item.Status = "Available"
+	}
+	
+	// Handle asset tag - set to NULL if empty to avoid unique constraint issues
+	var assetTag interface{}
+	if item.AssetTag == "" {
+		assetTag = nil
+	} else {
+		assetTag = item.AssetTag
+	}
+
+	// Validate input data
+	validation := ValidateInventoryItem(&item)
+	if !validation.Valid {
+		SendValidationError(w, r, validation)
+		return
+	}
+
+	// Prepare parameters with nil for empty dates
+	var purchaseDate interface{}
+	var warrantyExpiry interface{}
+
+	if item.PurchaseDate != "" {
+		purchaseDate = item.PurchaseDate
+	} else {
+		purchaseDate = nil
+	}
+
+	if item.WarrantyExpiry != "" {
+		warrantyExpiry = item.WarrantyExpiry
+	} else {
+		warrantyExpiry = nil
+	}
+
+	log.Printf("[DEBUG] UpdateInventory: Attempting to update item ID %d: %+v", id, item)
+	result, err := db.Exec(`
+		UPDATE inventory_items 
+		SET category_id=?, name=?, description=?, serial_number=?, license_key=?, 
+		    purchase_date=?, warranty_expiry=?, merek=?, cost=?,
+		    manufacturer=?, model_version=?, asset_tag=?, location=?, status=?, ram_memory=?,
+		    storage_capacity=?, processor_cpu=?, operating_system=?, updated_by=?, updated_at=NOW()
+		WHERE id=?`,
+		item.CategoryID, item.Name, item.Description, item.SerialNumber, item.LicenseKey,
+		purchaseDate, warrantyExpiry, item.Merek, item.Cost, item.Manufacturer,
+		item.ModelVersion, assetTag, item.Location, item.Status, item.RamMemory,
+		item.StorageCapacity, item.ProcessorCpu, item.OperatingSystem, "system", id)
+
+	if err != nil {
+		DatabaseErrorHandler(w, r, err, "update inventory item")
+		return
+	}
+
+	rowsAffected, _ := result.RowsAffected()
+	if rowsAffected == 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Item not found"})
+		return
+	}
+
+	log.Printf("[DEBUG] UpdateInventory: Successfully updated inventory item ID: %d", id)
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success", "message": "Item updated successfully"})
+}
+
+func DeleteInventory(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] DeleteInventory: Starting inventory deletion")
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	// Check if item has assignments
+	var assignmentCount int
+	db.QueryRow("SELECT COUNT(*) FROM inventory_assignments WHERE inventory_id=?", id).Scan(&assignmentCount)
+	if assignmentCount > 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{
+			"error": fmt.Sprintf("Cannot delete item: %d assignments exist for this item", assignmentCount),
+		})
+		return
+	}
+
+	// Now safe to delete
+	result, err := db.Exec("DELETE FROM inventory_items WHERE id=?", id)
+	if err != nil {
+		DatabaseErrorHandler(w, r, err, "delete inventory item")
+		return
+	}
+
+	rowsAffected, _ := result.RowsAffected()
+	if rowsAffected == 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Item not found"})
+		return
+	}
+
+	log.Printf("[DEBUG] DeleteInventory: Successfully deleted inventory item ID: %d", id)
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success", "message": "Item deleted successfully"})
+}
+
+func GetAssignments(w http.ResponseWriter, r *http.Request) {
+	rows, err := db.Query(`
+		SELECT a.id, a.inventory_id, i.name as item_name, a.branch_id, b.name as branch_name,
+		       COALESCE(a.assigned_to, ''), a.status, COALESCE(a.assigned_date, ''), 
+		       COALESCE(a.return_date, ''), COALESCE(a.notes, '')
+		FROM inventory_assignments a
+		JOIN inventory_items i ON a.inventory_id = i.id
+		JOIN branches b ON a.branch_id = b.id
+		ORDER BY a.id DESC`)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+
+	var assignments []models.Assignment
+	for rows.Next() {
+		var a models.Assignment
+		rows.Scan(&a.ID, &a.InventoryID, &a.ItemName, &a.BranchID, &a.BranchName,
+			&a.AssignedTo, &a.Status, &a.AssignedDate, &a.ReturnDate, &a.Notes)
+		assignments = append(assignments, a)
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(assignments)
+}
+
+func CreateAssignment(w http.ResponseWriter, r *http.Request) {
+	var assignment models.Assignment
+	if err := json.NewDecoder(r.Body).Decode(&assignment); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid request data"})
+		return
+	}
+
+	// Handle empty dates
+	assignedDate := assignment.AssignedDate
+	returnDate := assignment.ReturnDate
+	if assignedDate == "" {
+		assignedDate = "NULL"
+	}
+	if returnDate == "" {
+		returnDate = "NULL"
+	}
+
+	result, err := db.Exec(`
+		INSERT INTO inventory_assignments (inventory_id, branch_id, assigned_to, status, 
+		                                 assigned_date, return_date, notes, created_by, created_at) 
+		VALUES (?, ?, ?, ?, NULLIF(?, 'NULL'), NULLIF(?, 'NULL'), ?, ?, NOW())`,
+		assignment.InventoryID, assignment.BranchID, assignment.AssignedTo, assignment.Status,
+		assignedDate, returnDate, assignment.Notes, "system")
+
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Database insert failed"})
+		return
+	}
+
+	id, _ := result.LastInsertId()
+	assignment.ID = int(id)
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(assignment)
+}
+
+func UpdateAssignment(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	var assignment models.Assignment
+	if err := json.NewDecoder(r.Body).Decode(&assignment); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid request data"})
+		return
+	}
+
+	// Handle empty dates
+	assignedDate := assignment.AssignedDate
+	returnDate := assignment.ReturnDate
+	if assignedDate == "" {
+		assignedDate = "NULL"
+	}
+	if returnDate == "" {
+		returnDate = "NULL"
+	}
+
+	_, err := db.Exec(`
+		UPDATE inventory_assignments 
+		SET inventory_id=?, branch_id=?, assigned_to=?, status=?, 
+		    assigned_date=NULLIF(?, 'NULL'), return_date=NULLIF(?, 'NULL'), notes=?, updated_by=?, updated_at=NOW() 
+		WHERE id=?`,
+		assignment.InventoryID, assignment.BranchID, assignment.AssignedTo, assignment.Status,
+		assignedDate, returnDate, assignment.Notes, "system", id)
+
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Database update failed"})
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success"})
+}
+
+func DeleteAssignment(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	_, err := db.Exec("DELETE FROM inventory_assignments WHERE id=?", id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success"})
+}
+
+// Branch CRUD
+func CreateBranch(w http.ResponseWriter, r *http.Request) {
+	log.Printf("[DEBUG] CreateBranch: Starting branch creation")
+	var branch models.Branch
+	if err := json.NewDecoder(r.Body).Decode(&branch); err != nil {
+		ErrorHandler(w, r, err, http.StatusBadRequest, "Invalid JSON data")
+		return
+	}
+
+	// Sanitize input data
+	branch.Code = SanitizeInput(branch.Code)
+	branch.Name = SanitizeInput(branch.Name)
+
+	// Validate input data
+	validation := ValidateBranch(&branch)
+	if !validation.Valid {
+		SendValidationError(w, r, validation)
+		return
+	}
+
+	result, err := db.Exec("INSERT INTO branches (code, name, created_by, created_at) VALUES (?, ?, ?, NOW())", branch.Code, branch.Name, "system")
+	if err != nil {
+		DatabaseErrorHandler(w, r, err, "create branch")
+		return
+	}
+
+	id, _ := result.LastInsertId()
+	branch.ID = int(id)
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(branch)
+}
+
+func UpdateBranch(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	var branch models.Branch
+	if err := json.NewDecoder(r.Body).Decode(&branch); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid request data"})
+		return
+	}
+
+	result, err := db.Exec("UPDATE branches SET code=?, name=?, updated_by=?, updated_at=NOW() WHERE id=?", branch.Code, branch.Name, "system", id)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Database update failed"})
+		return
+	}
+
+	rowsAffected, _ := result.RowsAffected()
+	if rowsAffected == 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Branch not found"})
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success", "message": "Branch updated successfully"})
+}
+
+func DeleteBranch(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	// Check if branch has users assigned
+	var userCount int
+	db.QueryRow("SELECT COUNT(*) FROM users WHERE branch_id=?", id).Scan(&userCount)
+	if userCount > 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{
+			"error": fmt.Sprintf("Cannot delete branch: %d users are assigned to this branch", userCount),
+		})
+		return
+	}
+
+	// Check if branch has assignments
+	var assignmentCount int
+	db.QueryRow("SELECT COUNT(*) FROM inventory_assignments WHERE branch_id=?", id).Scan(&assignmentCount)
+	if assignmentCount > 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{
+			"error": fmt.Sprintf("Cannot delete branch: %d inventory assignments exist for this branch", assignmentCount),
+		})
+		return
+	}
+
+	// Now safe to delete
+	result, err := db.Exec("DELETE FROM branches WHERE id=?", id)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Database error occurred"})
+		return
+	}
+
+	rowsAffected, _ := result.RowsAffected()
+	if rowsAffected == 0 {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Branch not found"})
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success", "message": "Branch deleted successfully"})
+}
+
+// Category CRUD
+func CreateCategory(w http.ResponseWriter, r *http.Request) {
+	var category models.Category
+	if err := json.NewDecoder(r.Body).Decode(&category); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	result, err := db.Exec("INSERT INTO categories (type, name, created_by, created_at) VALUES (?, ?, ?, NOW())", category.Type, category.Name, "system")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	id, _ := result.LastInsertId()
+	category.ID = int(id)
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(category)
+}
+
+func UpdateCategory(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	var category models.Category
+	if err := json.NewDecoder(r.Body).Decode(&category); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	_, err := db.Exec("UPDATE categories SET type=?, name=?, updated_by=?, updated_at=NOW() WHERE id=?", category.Type, category.Name, "system", id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success"})
+}
+
+func DeleteCategory(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	id, _ := strconv.Atoi(vars["id"])
+
+	_, err := db.Exec("DELETE FROM categories WHERE id=?", id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"status": "success"})
+}

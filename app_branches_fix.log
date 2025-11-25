@@ -1,0 +1,38 @@
+2025/10/23 14:14:35 [DEBUG] Database: Initializing database connection
+2025/10/23 14:14:35 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/23 14:14:35 [DEBUG] Database: Testing connection with ping
+2025/10/23 14:14:35 [INFO] Database: Successfully connected to database
+2025/10/23 14:14:35 [INFO] Main: Starting InvenIT Inventory System
+2025/10/23 14:14:35 [DEBUG] Database: Checking database connection
+2025/10/23 14:14:35 [DEBUG] Database: Connection check successful
+2025/10/23 14:14:35 [INFO] Main: Database connection verified
+2025/10/23 14:14:35 [DEBUG] Routes: Setting up application routes
+2025/10/23 14:14:35 [INFO] Routes: Successfully configured all routes
+2025/10/23 14:14:35 [INFO] Main: InvenIT Server starting on :8082
+2025/10/23 14:14:35 [INFO] Main: Access at: http://localhost:8082
+2025/10/23 14:14:35 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/23 14:14:46 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:53784
+2025/10/23 14:14:57 [DEBUG] HTTP: GET /inventory from 127.0.0.1:47496
+2025/10/23 14:14:58 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:47510
+2025/10/23 14:14:58 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:47520
+2025/10/23 14:14:58 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:14:58 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47530
+2025/10/23 14:14:58 [ERROR] GetDivisions: Database query failed: Error 1054 (42S22): Unknown column 'd.id' in 'SELECT'
+2025/10/23 14:14:58 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:47532
+2025/10/23 14:15:02 [DEBUG] HTTP: GET /branches from 127.0.0.1:47544
+2025/10/23 14:15:02 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:47556
+2025/10/23 14:15:03 [DEBUG] HTTP: GET /divisions from 127.0.0.1:47566
+2025/10/23 14:15:04 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:47568
+2025/10/23 14:15:04 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:15:04 [ERROR] GetDivisions: Database query failed: Error 1054 (42S22): Unknown column 'd.id' in 'SELECT'
+2025/10/23 14:15:08 [DEBUG] HTTP: GET /branches from 127.0.0.1:53642
+2025/10/23 14:15:08 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:53654
+2025/10/23 14:15:09 [DEBUG] HTTP: GET /divisions from 127.0.0.1:53656
+2025/10/23 14:15:10 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:53660
+2025/10/23 14:15:10 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:15:10 [ERROR] GetDivisions: Database query failed: Error 1054 (42S22): Unknown column 'd.id' in 'SELECT'
+2025/10/23 14:15:47 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:34050
+2025/10/23 14:15:47 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 14:15:47 [ERROR] GetDivisions: Database query failed: Error 1054 (42S22): Unknown column 'd.id' in 'SELECT'
+2025/10/23 14:16:19 [INFO] Main: Shutting down server...
+2025/10/23 14:16:19 [INFO] Main: Server gracefully stopped

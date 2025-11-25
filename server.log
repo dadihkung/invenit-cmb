@@ -1,0 +1,70 @@
+2025/11/20 14:46:32 [DEBUG] Database: Initializing database connection
+2025/11/20 14:46:32 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/20 14:46:32 [DEBUG] Database: Testing connection with ping
+2025/11/20 14:46:32 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/20 14:46:32 [INFO] Main: Starting InvenIT Inventory System
+2025/11/20 14:46:32 [DEBUG] Database: Checking database connection
+2025/11/20 14:46:32 [DEBUG] Database: Connection check successful
+2025/11/20 14:46:32 [INFO] Main: Database connection verified
+2025/11/20 14:46:32 [DEBUG] Routes: Setting up application routes
+2025/11/20 14:46:32 [INFO] Routes: Successfully configured all routes
+2025/11/20 14:46:32 [INFO] Main: InvenIT Server starting on :8089
+2025/11/20 14:46:32 [INFO] Main: Access at: http://localhost:8089
+2025/11/20 14:46:32 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/20 14:46:41 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:54910
+2025/11/20 14:47:32 [DEBUG] HTTP: GET /inventory from 127.0.0.1:36056
+2025/11/20 14:47:33 [DEBUG] HTTP: GET /static/js/inventory.js from 127.0.0.1:36060
+2025/11/20 14:47:35 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:51520
+2025/11/20 14:47:35 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:51534
+2025/11/20 14:47:35 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:51546
+2025/11/20 14:47:35 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:51558
+2025/11/20 14:47:46 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34692
+2025/11/20 14:47:49 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34700
+2025/11/20 14:47:54 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34710
+2025/11/20 14:48:02 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:60810
+2025/11/20 14:48:47 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47566
+2025/11/20 14:49:01 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:36226
+2025/11/20 14:50:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44920
+2025/11/20 14:55:22 [DEBUG] HTTP: GET /inventory from 127.0.0.1:47614
+2025/11/20 14:55:24 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47628
+2025/11/20 14:55:24 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:47638
+2025/11/20 14:55:24 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:47646
+2025/11/20 14:55:24 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:47658
+2025/11/20 14:58:04 [DEBUG] HTTP: GET /inventory from 127.0.0.1:47682
+2025/11/20 14:58:06 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:56278
+2025/11/20 14:58:06 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:56272
+2025/11/20 14:58:06 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:56282
+2025/11/20 14:58:06 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56284
+2025/11/20 15:05:43 [DEBUG] HTTP: GET /inventory from 127.0.0.1:33150
+2025/11/20 15:05:45 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48404
+2025/11/20 15:05:45 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:48410
+2025/11/20 15:05:45 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:48426
+2025/11/20 15:05:45 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:48432
+2025/11/20 15:12:10 [DEBUG] HTTP: GET /inventory from 127.0.0.1:34328
+2025/11/20 15:12:12 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:34340
+2025/11/20 15:12:12 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:34346
+2025/11/20 15:12:12 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:34360
+2025/11/20 15:12:12 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34368
+2025/11/20 15:13:37 [DEBUG] HTTP: GET /inventory from 127.0.0.1:55346
+2025/11/20 15:13:38 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:55358
+2025/11/20 15:13:38 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:55368
+2025/11/20 15:13:38 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:55384
+2025/11/20 15:13:38 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:55392
+2025/11/20 15:15:03 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48502
+2025/11/20 15:15:21 [DEBUG] HTTP: GET /inventory from 127.0.0.1:45360
+2025/11/20 15:15:22 [DEBUG] HTTP: GET /static/js/inventory.js from 127.0.0.1:45366
+2025/11/20 15:15:23 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:45374
+2025/11/20 15:15:23 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:45390
+2025/11/20 15:15:23 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:45400
+2025/11/20 15:15:23 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:45406
+2025/11/20 15:39:12 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46078
+2025/11/20 15:39:14 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46080
+2025/11/20 15:39:18 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:39106
+2025/11/20 15:39:40 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:48892
+2025/11/25 08:55:49 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:56176
+2025/11/25 08:55:49 [DEBUG] GetStats: Starting optimized stats retrieval
+2025/11/25 08:55:49 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:156 PlanningItems:1 AcquitingItems:1 UsingItems:0 MaintainingItems:7 DisposingItems:0 TotalBranches:13 TotalCategories:13 TotalDivisions:23}
+2025/11/25 08:56:01 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:50808
+2025/11/25 08:56:01 [ERROR] CreateInventory: Error 4025 (23000): CONSTRAINT `inventory_items.custom_specs_json` failed for `invenIT`.`inventory_items`
+2025/11/25 08:57:32 [INFO] Main: Shutting down server...
+2025/11/25 08:57:32 [INFO] Main: Server gracefully stopped

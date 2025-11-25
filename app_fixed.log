@@ -1,0 +1,25 @@
+2025/11/06 09:58:38 [DEBUG] Database: Initializing database connection
+2025/11/06 09:58:38 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/06 09:58:38 [DEBUG] Database: Testing connection with ping
+2025/11/06 09:58:38 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/06 09:58:38 [INFO] Main: Starting InvenIT Inventory System
+2025/11/06 09:58:38 [DEBUG] Database: Checking database connection
+2025/11/06 09:58:38 [DEBUG] Database: Connection check successful
+2025/11/06 09:58:38 [INFO] Main: Database connection verified
+2025/11/06 09:58:38 [DEBUG] Routes: Setting up application routes
+2025/11/06 09:58:38 [INFO] Routes: Successfully configured all routes
+2025/11/06 09:58:38 [INFO] Main: InvenIT Server starting on :8082
+2025/11/06 09:58:38 [INFO] Main: Access at: http://localhost:8082
+2025/11/06 09:58:38 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/11/06 09:59:14 [DEBUG] HTTP: GET /divisions from 127.0.0.1:43564
+2025/11/06 09:59:15 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:43574
+2025/11/06 09:59:15 [DEBUG] GetDivisions: Starting division retrieval
+2025/11/06 09:59:15 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/11/06 09:59:56 [DEBUG] HTTP: POST /api/divisions from 127.0.0.1:33152
+2025/11/06 09:59:56 [DEBUG] CreateDivision: Starting division creation
+2025/11/06 09:59:56 [ERROR] CreateDivision: Database insert failed: Error 1054 (42S22): Unknown column 'branch_id' in 'INSERT INTO'
+2025/11/06 10:00:11 [DEBUG] HTTP: POST /api/divisions from 127.0.0.1:33598
+2025/11/06 10:00:11 [DEBUG] CreateDivision: Starting division creation
+2025/11/06 10:00:11 [ERROR] CreateDivision: Database insert failed: Error 1054 (42S22): Unknown column 'branch_id' in 'INSERT INTO'
+2025/11/06 10:00:46 [INFO] Main: Shutting down server...
+2025/11/06 10:00:46 [INFO] Main: Server gracefully stopped

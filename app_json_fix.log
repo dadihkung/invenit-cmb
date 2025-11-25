@@ -1,0 +1,89 @@
+2025/10/23 15:04:03 [DEBUG] Database: Initializing database connection
+2025/10/23 15:04:03 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/23 15:04:03 [DEBUG] Database: Testing connection with ping
+2025/10/23 15:04:03 [INFO] Database: Successfully connected to database
+2025/10/23 15:04:03 [INFO] Main: Starting InvenIT Inventory System
+2025/10/23 15:04:03 [DEBUG] Database: Checking database connection
+2025/10/23 15:04:03 [DEBUG] Database: Connection check successful
+2025/10/23 15:04:03 [INFO] Main: Database connection verified
+2025/10/23 15:04:03 [DEBUG] Routes: Setting up application routes
+2025/10/23 15:04:03 [INFO] Routes: Successfully configured all routes
+2025/10/23 15:04:03 [INFO] Main: InvenIT Server starting on :8082
+2025/10/23 15:04:03 [INFO] Main: Access at: http://localhost:8082
+2025/10/23 15:04:03 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/23 15:04:06 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:37398
+2025/10/23 15:04:18 [DEBUG] HTTP: POST /api/inventory from 127.0.0.1:34848
+2025/10/23 15:04:21 [DEBUG] HTTP: GET /inventory from 127.0.0.1:34852
+2025/10/23 15:04:21 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:34864
+2025/10/23 15:04:21 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 15:04:21 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 15:04:22 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:34874
+2025/10/23 15:04:22 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34884
+2025/10/23 15:04:22 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:34888
+2025/10/23 15:07:01 [DEBUG] HTTP: PUT /api/inventory/107 from 127.0.0.1:35964
+2025/10/23 15:07:02 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:35976
+2025/10/23 15:07:10 [DEBUG] HTTP: GET /dashboard from 127.0.0.1:52600
+2025/10/23 15:07:10 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:52614
+2025/10/23 15:07:10 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:52616
+2025/10/23 15:07:10 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:52622
+2025/10/23 15:07:10 [DEBUG] GetStats: Starting stats retrieval
+2025/10/23 15:07:10 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:150 PlanningItems:2 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/10/23 15:07:11 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:52628
+2025/10/23 15:07:14 [DEBUG] HTTP: GET /inventory from 127.0.0.1:52642
+2025/10/23 15:07:14 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:52650
+2025/10/23 15:07:14 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:52670
+2025/10/23 15:07:14 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 15:07:14 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:52654
+2025/10/23 15:07:14 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 15:07:15 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:47568
+2025/10/23 15:07:36 [DEBUG] HTTP: GET /api/inventory/107/logs from 127.0.0.1:53516
+2025/10/23 15:07:36 [DEBUG] GetInventoryLogs: Starting logs retrieval for inventory ID: 107
+2025/10/23 15:07:36 [DEBUG] GetInventoryLogs: Retrieved 2 logs for inventory ID: 107
+2025/10/23 15:09:25 [DEBUG] HTTP: GET /api/inventory/107/logs from 127.0.0.1:57940
+2025/10/23 15:09:25 [DEBUG] GetInventoryLogs: Starting logs retrieval for inventory ID: 107
+2025/10/23 15:09:25 [DEBUG] GetInventoryLogs: Retrieved 2 logs for inventory ID: 107
+2025/10/23 15:15:27 [DEBUG] HTTP: GET /inventory from 127.0.0.1:44750
+2025/10/23 15:15:28 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:44756
+2025/10/23 15:15:28 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:44758
+2025/10/23 15:15:28 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:44766
+2025/10/23 15:15:28 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 15:15:28 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 15:15:28 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:44778
+2025/10/23 15:15:31 [DEBUG] HTTP: GET /api/inventory/107/logs from 127.0.0.1:44794
+2025/10/23 15:15:31 [DEBUG] GetInventoryLogs: Starting logs retrieval for inventory ID: 107
+2025/10/23 15:15:31 [DEBUG] GetInventoryLogs: Retrieved 2 logs for inventory ID: 107
+2025/10/23 15:15:56 [DEBUG] HTTP: GET /reports from 127.0.0.1:51726
+2025/10/23 15:15:56 [DEBUG] HTTP: GET /api/reports/assignment-history from 127.0.0.1:51736
+2025/10/23 15:15:56 [DEBUG] HTTP: GET /api/reports/cost-analysis from 127.0.0.1:51744
+2025/10/23 15:16:52 [DEBUG] HTTP: GET /dashboard from 127.0.0.1:46720
+2025/10/23 15:16:52 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:46724
+2025/10/23 15:16:52 [DEBUG] GetStats: Starting stats retrieval
+2025/10/23 15:16:52 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:150 PlanningItems:2 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/10/23 15:16:52 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:46732
+2025/10/23 15:16:53 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46746
+2025/10/23 15:16:53 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:46760
+2025/10/23 15:19:40 [DEBUG] HTTP: GET /reports from 127.0.0.1:43880
+2025/10/23 15:19:40 [DEBUG] HTTP: GET /api/reports/cost-analysis from 127.0.0.1:43886
+2025/10/23 15:19:41 [DEBUG] HTTP: GET /api/reports/assignment-history from 127.0.0.1:43900
+2025/10/23 15:19:48 [DEBUG] HTTP: GET /inventory from 127.0.0.1:34518
+2025/10/23 15:19:48 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:34528
+2025/10/23 15:19:48 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:34540
+2025/10/23 15:19:48 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 15:19:48 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 15:19:49 [DEBUG] HTTP: GET /api/branches from 127.0.0.1:34550
+2025/10/23 15:19:49 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:34564
+2025/10/23 15:19:55 [DEBUG] HTTP: GET /divisions from 127.0.0.1:45194
+2025/10/23 15:19:56 [DEBUG] HTTP: GET /api/divisions from 127.0.0.1:45202
+2025/10/23 15:19:56 [DEBUG] GetDivisions: Starting division retrieval
+2025/10/23 15:19:56 [DEBUG] GetDivisions: Retrieved 11 divisions
+2025/10/23 15:20:03 [DEBUG] HTTP: GET /categories from 127.0.0.1:45216
+2025/10/23 15:20:03 [DEBUG] HTTP: GET /api/categories from 127.0.0.1:45232
+2025/10/23 15:20:07 [DEBUG] HTTP: GET /dashboard from 127.0.0.1:56190
+2025/10/23 15:20:07 [DEBUG] HTTP: GET /api/analytics from 127.0.0.1:56204
+2025/10/23 15:20:07 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56202
+2025/10/23 15:20:07 [DEBUG] HTTP: GET /api/stats from 127.0.0.1:56216
+2025/10/23 15:20:07 [DEBUG] GetStats: Starting stats retrieval
+2025/10/23 15:20:07 [DEBUG] GetStats: Successfully retrieved stats: {TotalItems:150 PlanningItems:2 AcquitingItems:1 UsingItems:127 MaintainingItems:7 DisposingItems:13 TotalBranches:5 TotalCategories:12 TotalDivisions:11}
+2025/10/23 15:20:08 [DEBUG] HTTP: GET /api/inventory from 127.0.0.1:56226
+2025/10/23 15:20:39 [INFO] Main: Shutting down server...
+2025/10/23 15:20:39 [INFO] Main: Server gracefully stopped

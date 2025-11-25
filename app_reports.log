@@ -1,0 +1,16 @@
+2025/10/23 15:20:45 [DEBUG] Database: Initializing database connection
+2025/10/23 15:20:45 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/10/23 15:20:45 [DEBUG] Database: Testing connection with ping
+2025/10/23 15:20:45 [INFO] Database: Successfully connected to database
+2025/10/23 15:20:45 [INFO] Main: Starting InvenIT Inventory System
+2025/10/23 15:20:45 [DEBUG] Database: Checking database connection
+2025/10/23 15:20:45 [DEBUG] Database: Connection check successful
+2025/10/23 15:20:45 [INFO] Main: Database connection verified
+2025/10/23 15:20:45 [DEBUG] Routes: Setting up application routes
+2025/10/23 15:20:45 [INFO] Routes: Successfully configured all routes
+2025/10/23 15:20:45 [INFO] Main: InvenIT Server starting on :8082
+2025/10/23 15:20:45 [INFO] Main: Access at: http://localhost:8082
+2025/10/23 15:20:45 [INFO] Main: ERP Integration: https://drc.simcmbonline.com/erp/
+2025/10/23 15:20:54 [DEBUG] HTTP: GET /api/reports/cost-analysis from 127.0.0.1:36272
+2025/10/23 15:21:16 [INFO] Main: Shutting down server...
+2025/10/23 15:21:16 [INFO] Main: Server gracefully stopped

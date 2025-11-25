@@ -1,0 +1,371 @@
+{{define "content"}}
+<div class="row mb-4">
+    <div class="col-md-9" style="padding-top: 1px;">
+        <h2><i class="fas fa-tachometer-alt"></i> <span data-lang-en="Dashboard" data-lang-id="Dasbor">Dashboard</span></h2>
+        {{if .Nama}}
+        <div class="alert alert-success mb-2" style="font-size: 1.1em; font-weight: 600;">
+            <i class="fas fa-check-circle"></i> 
+            <span data-lang-en="Welcome" data-lang-id="Selamat datang">Welcome</span>, <strong>{{.Nama}}</strong> ({{.Username}}) 
+            {{if .RoleName}}- <span data-lang-en="Role" data-lang-id="Peran">Role</span>: {{.RoleName}}{{end}}
+            {{if .IdCabang}}- <span data-lang-en="Branch" data-lang-id="Cabang">Branch</span>: {{.IdCabang}}{{end}}
+            <br><small><span data-lang-en="You have access to Inventory System" data-lang-id="Anda memiliki akses ke Sistem Inventaris">You have access to Inventory System</span></small>
+        </div>
+        {{end}}
+        
+        <!-- Primary Stats Cards -->
+        <div class="row" id="stats-cards" style="min-height: 150px; margin-top: 25px;">
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-primary h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Total Items</div>
+                        <h3 class="mb-0 fw-bold" id="total-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-secondary h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Planning</div>
+                        <h3 class="mb-0 fw-bold" id="planning-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-warning h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Acquiring</div>
+                        <h3 class="mb-0 fw-bold" id="acquiting-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-success h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Aktif</div>
+                        <h3 class="mb-0 fw-bold" id="using-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-info h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Maintaining</div>
+                        <h3 class="mb-0 fw-bold" id="maintaining-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2 mb-2">
+                <div class="card text-white bg-danger h-100">
+                    <div class="card-body py-1 px-1 text-center d-flex flex-column justify-content-center">
+                        <div class="card-title mb-1 d-block" style="font-size: 0.9em; font-weight: 600;">Disposing</div>
+                        <h3 class="mb-0 fw-bold" id="disposing-items"><i class="fas fa-spinner fa-spin"></i></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 text-end">
+        <img src="/static/images/asset-lifecycle-management-infog.png" 
+             alt="Asset Lifecycle Management" 
+             class="img-fluid">
+    </div>
+</div>
+
+<!-- Secondary Metrics -->
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card border-info">
+            <div class="card-body text-center">
+                <i class="fas fa-coins fa-2x text-info mb-2"></i>
+                <h6 class="card-title" data-lang-en="Total Value" data-lang-id="Total Nilai">Total Value</h6>
+                <h5 id="total-value" class="text-info">Rp <i class="fas fa-spinner fa-spin"></i></h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-warning">
+            <div class="card-body text-center">
+                <i class="fas fa-percentage fa-2x text-warning mb-2"></i>
+                <h6 class="card-title" data-lang-en="Utilization" data-lang-id="Pemanfaatan">Utilization</h6>
+                <h5 id="utilization-rate" class="text-warning"><i class="fas fa-spinner fa-spin"></i>%</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-2x text-success mb-2"></i>
+                <h6 class="card-title" data-lang-en="Branches" data-lang-id="Cabang">Branches</h6>
+                <h5 id="total-branches" class="text-success"><i class="fas fa-spinner fa-spin"></i></h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <i class="fas fa-tags fa-2x text-primary mb-2"></i>
+                <h6 class="card-title" data-lang-en="Categories" data-lang-id="Kategori">Categories</h6>
+                <h5 id="total-categories" class="text-primary"><i class="fas fa-spinner fa-spin"></i></h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-danger">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                <h6 class="card-title" data-lang-en="Expiring" data-lang-id="Berakhir">Expiring</h6>
+                <h5 id="expiring-warranties" class="text-danger"><i class="fas fa-spinner fa-spin"></i></h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-secondary">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar fa-2x text-secondary mb-2"></i>
+                <h6 class="card-title" data-lang-en="Avg Age" data-lang-id="Rata-rata Umur">Avg Age</h6>
+                <h5 id="avg-age" class="text-secondary"><i class="fas fa-spinner fa-spin"></i></h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-pie"></i> <span data-lang-en="Inventory Status Distribution" data-lang-id="Distribusi Status Inventaris">Inventory Status Distribution</span></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar"></i> <span data-lang-en="Items by Category" data-lang-id="Item per Kategori">Items by Category</span></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity & Top Items -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-history"></i> <span data-lang-en="Recent Activity" data-lang-id="Aktivitas Terbaru">Recent Activity</span></h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th data-lang-en="Date" data-lang-id="Tanggal">Date</th>
+                                <th data-lang-en="Action" data-lang-id="Aksi">Action</th>
+                                <th data-lang-en="Item" data-lang-id="Item">Item</th>
+                                <th data-lang-en="User" data-lang-id="Pengguna">User</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-activity">
+                            <tr><td colspan="4" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-star"></i> <span data-lang-en="Most Valuable Items" data-lang-id="Item Paling Berharga">Most Valuable Items</span></h5>
+            </div>
+            <div class="card-body">
+                <div id="top-items">
+                    <div class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const statsConfig = [
+    {id: 'total-items', key: 'total_items'},
+    {id: 'planning-items', key: 'planning_items'},
+    {id: 'acquiting-items', key: 'acquiting_items'},
+    {id: 'using-items', key: 'using_items'},
+    {id: 'maintaining-items', key: 'maintaining_items'},
+    {id: 'disposing-items', key: 'disposing_items'},
+    {id: 'total-branches', key: 'total_branches'},
+    {id: 'total-categories', key: 'total_categories'}
+];
+
+let statusChart, categoryChart;
+
+// Helper function for status colors
+function getStatusColor(status) {
+    const colors = {
+        'PLANNING': 'secondary',
+        'ACQUITING': 'warning', 
+        'AKTIF': 'success',
+        'MAINTAINING': 'info',
+        'DISPOSING': 'danger'
+    };
+    return colors[status] || 'secondary';
+}
+
+// Load all dashboard data
+Promise.all([
+    fetch('/api/stats').then(r => r.json()),
+    fetch('/api/analytics').then(r => r.json().catch(() => ({}))),
+    fetch('/api/inventory?limit=1000').then(r => r.json().then(data => data.items || []).catch(() => []))
+]).then(([stats, analytics, inventory]) => {
+    // Update basic stats
+    statsConfig.forEach(({id, key}) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = stats[key] || 0;
+    });
+    
+    // Calculate and display advanced metrics
+    const totalValue = inventory.reduce((sum, item) => sum + (item.cost || 0), 0);
+    document.getElementById('total-value').innerHTML = 'Rp ' + new Intl.NumberFormat('id-ID').format(totalValue);
+    
+    const utilizationRate = stats.total_items > 0 ? Math.round((stats.using_items / stats.total_items) * 100) : 0;
+    document.getElementById('utilization-rate').textContent = utilizationRate;
+    
+    // Calculate expiring warranties (next 30 days)
+    const now = new Date();
+    const thirtyDaysFromNow = new Date(now.getTime() + (30 * 24 * 60 * 60 * 1000));
+    const expiringCount = inventory.filter(item => {
+        if (!item.warranty_expiry) return false;
+        const expiryDate = new Date(item.warranty_expiry);
+        return expiryDate >= now && expiryDate <= thirtyDaysFromNow;
+    }).length;
+    document.getElementById('expiring-warranties').textContent = expiringCount;
+    
+    // Calculate average age
+    const avgAge = inventory.length > 0 ? 
+        Math.round(inventory.reduce((sum, item) => {
+            if (!item.purchase_date) return sum;
+            const purchaseDate = new Date(item.purchase_date);
+            const ageInDays = (now - purchaseDate) / (1000 * 60 * 60 * 24);
+            return sum + ageInDays;
+        }, 0) / inventory.length / 365 * 10) / 10 : 0;
+    document.getElementById('avg-age').textContent = avgAge + 'y';
+    
+    // Create status chart with new lifecycle stages
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    statusChart = new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Planning', 'Acquiring', 'Aktif', 'Maintaining', 'Disposing'],
+            datasets: [{
+                data: [stats.planning_items, stats.acquiting_items, stats.using_items, stats.maintaining_items, stats.disposing_items],
+                backgroundColor: ['#6c757d', '#ffc107', '#28a745', '#17a2b8', '#dc3545']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+    
+    // Create category pie chart
+    const categoryData = {};
+    inventory.forEach(item => {
+        categoryData[item.category_name] = (categoryData[item.category_name] || 0) + 1;
+    });
+    
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    categoryChart = new Chart(categoryCtx, {
+        type: 'pie',
+        data: {
+            labels: Object.keys(categoryData),
+            datasets: [{
+                data: Object.values(categoryData),
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', 
+                    '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+    
+    // Load recent activity from inventory updates
+    fetch('/api/inventory?limit=10')
+        .then(r => r.json())
+        .then(data => {
+            const items = data.items || [];
+            // Sort by updated_at and get recent 5 items
+            const recentItems = items
+                .filter(item => item.updated_at)
+                .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+                .slice(0, 5);
+            
+            document.getElementById('recent-activity').innerHTML = recentItems.map(item => `
+                <tr>
+                    <td>${new Date(item.updated_at).toLocaleDateString()}</td>
+                    <td><span class="badge bg-${getStatusColor(item.status)}">${item.status}</span></td>
+                    <td>${item.name}</td>
+                    <td>${item.assigned_to || 'Unassigned'}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="4" class="text-center text-muted">No recent activity</td></tr>';
+        })
+        .catch(() => {
+            document.getElementById('recent-activity').innerHTML = '<tr><td colspan="4" class="text-center text-muted">No recent activity</td></tr>';
+        });
+    
+    // Load top valuable items
+    const topItems = inventory.sort((a, b) => (b.cost || 0) - (a.cost || 0)).slice(0, 5);
+    document.getElementById('top-items').innerHTML = topItems.map(item => `
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <small class="fw-bold">${item.name}</small><br>
+                <small class="text-muted">${item.category_name}</small>
+            </div>
+            <span class="badge bg-success">Rp ${new Intl.NumberFormat('id-ID').format(item.cost || 0)}</span>
+        </div>
+    `).join('') || '<div class="text-muted text-center">No items found</div>';
+    
+    // Force table header styling for dark mode
+    setTimeout(() => {
+        if (document.body.classList.contains('dark-mode')) {
+            document.querySelectorAll('th, thead th, table th, .table th').forEach(el => {
+                el.style.setProperty('background-color', '#2d2d2d', 'important');
+                el.style.setProperty('color', '#e0e0e0', 'important');
+                el.style.setProperty('border-color', '#333', 'important');
+            });
+        }
+    }, 100);
+    
+}).catch(error => {
+    console.error('Error loading dashboard data:', error);
+    statsConfig.forEach(({id}) => {
+        const element = document.getElementById(id);
+        if (element) element.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+    });
+});
+</script>
+{{end}}
+
+{{template "base.html" .}}

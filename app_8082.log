@@ -1,0 +1,11 @@
+2025/11/19 09:54:20 [DEBUG] Database: Initializing database connection
+2025/11/19 09:54:20 [DEBUG] Database: Connecting to localhost:3306/invenIT
+2025/11/19 09:54:20 [DEBUG] Database: Testing connection with ping
+2025/11/19 09:54:20 [INFO] Database: Successfully connected to database with optimized settings
+2025/11/19 09:54:20 [INFO] Main: Starting InvenIT - DIVISIONS FIXED
+2025/11/19 09:54:20 [DEBUG] Database: Checking database connection
+2025/11/19 09:54:20 [DEBUG] Database: Connection check successful
+2025/11/19 09:54:20 [DEBUG] Routes: Setting up application routes
+2025/11/19 09:54:20 [INFO] Routes: Successfully configured all routes
+2025/11/19 09:54:20 [INFO] Main: Server starting on :8082 - DIVISIONS FIXED
+2025/11/19 09:54:20 [FATAL] Main: Server failed: listen tcp :8082: bind: address already in use

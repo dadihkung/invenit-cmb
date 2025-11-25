@@ -1,0 +1,36 @@
+server {
+    listen 80;
+    server_name invenIT.simcmbonline.com;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name invenIT.simcmbonline.com;
+
+    # SSL Configuration
+    ssl_certificate /etc/letsencrypt/live/invenIT.simcmbonline.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/invenIT.simcmbonline.com/privkey.pem;
+    
+    # SSL Security Settings
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    location / {
+        proxy_pass         http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_set_header   X-Real-IP $remote_addr;
+    }
+
+    error_log /var/log/nginx/invenIT_error.log;
+    access_log /var/log/nginx/invenIT_access.log;
+}

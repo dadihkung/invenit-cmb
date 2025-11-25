@@ -1,0 +1,17 @@
+USE invenIT;
+
+CREATE TABLE IF NOT EXISTS divisions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(50),
+  name VARCHAR(100),
+  branch_id INT,
+  created_by VARCHAR(100),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE inventory_items 
+ADD COLUMN IF NOT EXISTS division_id INT,
+ADD COLUMN IF NOT EXISTS assigned_to VARCHAR(100),
+ADD COLUMN IF NOT EXISTS assigned_date DATE,
+ADD COLUMN IF NOT EXISTS return_date DATE,
+ADD COLUMN IF NOT EXISTS assignment_notes TEXT;

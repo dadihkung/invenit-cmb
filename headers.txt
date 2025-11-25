@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, X-CSRF-Token
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Content-Disposition: attachment; filename=inventory_report.csv
+Content-Type: text/csv
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Xss-Protection: 1; mode=block
+Date: Thu, 20 Nov 2025 05:01:01 GMT
+Transfer-Encoding: chunked
+
